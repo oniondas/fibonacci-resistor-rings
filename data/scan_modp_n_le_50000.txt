@@ -1,0 +1,21 @@
+12 3 at 4F_k, F_k = 3
+20 5 at 4F_k, F_k = 5
+32 8 at 4F_k, F_k = 8
+52 13 at 4F_k, F_k = 13
+84 21 at 4F_k, F_k = 21
+136 34 at 4F_k, F_k = 34
+220 55 at 4F_k, F_k = 55
+356 89 at 4F_k, F_k = 89
+576 144 at 4F_k, F_k = 144
+932 233 at 4F_k, F_k = 233
+1508 377 at 4F_k, F_k = 377
+2440 610 at 4F_k, F_k = 610
+3948 987 at 4F_k, F_k = 987
+6388 1597 at 4F_k, F_k = 1597
+10336 2584 at 4F_k, F_k = 2584
+16724 4181 at 4F_k, F_k = 4181
+27060 6765 at 4F_k, F_k = 6765
+43784 10946 at 4F_k, F_k = 10946
+# N=50000, p=2147483647: lengths 3..N with nontrivial mod-p gcd other than 4F_k: [(33, 1), (53, 1), (106, 1)]
+# 4F_k lengths with fewer than F_k doubles mod p (should be none): []
+# total 2414s with 15 workers

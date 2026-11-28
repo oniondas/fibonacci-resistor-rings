@@ -67,8 +67,10 @@ $2\times 2$ voltage--current transfer matrices, the Cayley--Hamilton theorem, an
 invariant of the Fibonacci trace map. We also prove that rings of Fibonacci length have simple
 spectrum, and, for $(a,b)=(1,2)$, we determine every rational double eigenvalue for all ring lengths. This shows
 that the sporadic exceptions $n=33,53,106$ listed in the OEIS entry all come from the eigenvalue
-$\lambda=1$, and that $\lambda=1$ produces no others. Exact computation up to $n=6000$
-supports a complete description of the sequence, which we state as a conjecture.
+$\lambda=1$, and that $\lambda=1$ produces no others. No ring of length $F_k+F_j$ with
+$2\le k-j\le6$ has a repeated eigenvalue. Exact computation up to $n=6000$, extended by a rigorous
+modular computation to $n=50000$, supports a complete description of the sequence, which we state
+as a conjecture.
 \end{abstract}
 
 \section{Introduction}
@@ -135,9 +137,11 @@ For the $(1,2)$-Fibonacci ring and every $n\ge 3$:
 
 Since $20=4F_5$ and $32=4F_6$, Theorem~\ref{thm:rational} and Corollary~\ref{cor:sporadic} show that the three sporadic values in
 Conjecture~\ref{conj:oeis} come from the single eigenvalue $\lambda=1$, which produces no others.
-Exact computation (Section~\ref{sec:computation}) shows that for $3\le n\le 6000$ the only
-lengths with a repeated eigenvalue are $4F_k$ and $33,53,106$. We therefore conjecture
-that the ``sparse set'' is finite:
+Computation (Section~\ref{sec:computation}) shows that for $3\le n\le 50000$ the only
+lengths with a repeated eigenvalue are $4F_k$ and $33,53,106$. The computation is exact over $\Q$ for
+$n\le 6000$ and modular, but still rigorous, beyond that. Theorem~\ref{thm:twoterm} rules out every
+length $F_k+F_j$ with $2\le k-j\le6$, for all $k$. We therefore conjecture that the ``sparse set'' is
+finite:
 
 \begin{conjecture}\label{conj:full}
 $a(n)=n$ for all $n\ge 3$ except $a(4F_k)=3F_k$ $(k\ge4)$ and $a(33)=32$, $a(53)=52$, $a(106)=105$.
@@ -539,12 +543,12 @@ $(8,7)$ & $28$ & $(-2,-\tfrac32,1)$ & $54,\ 86,\ 172$\\
 \bottomrule
 \end{tabular}
 \caption{Exceptional double eigenvalues for coprime $a,b\le12$ and $n\le 1000$
-(lists complete up to $n=2000$).}
+(for these three points, \texttt{exceptional\_points.py} confirms the lists up to $n=2000$).}
 \label{tab:ab}
 \end{table}
 
 The $(7,6)$ row is the sign flip of the $(1,2)$ row (Proposition~\ref{prop:sign}), which exchanges
-$\Phi=I$ and $\Phi=-I$ at odd lengths; at $\lambda=1$ the $(1,2)$-ring has $\Phi(P_n)=-I$ for $n\le 3000$ only at
+$\Phi=I$ and $\Phi=-I$ at odd lengths; at $\lambda=1$ the $(1,2)$-ring has $\Phi(P_n)=-I$ for $n\le 2000$ only at
 $n=10,43$. Numerically, the exceptional lengths of the $(8,7)$ row are the images of those of the
 $(1,2)$ row under $n\mapsto n+\#_A(P_n)$, the length map of the substitution
 $A\mapsto AB$, $B\mapsto A$ ($33\mapsto54$, $53\mapsto86$, $106\mapsto172$).
@@ -559,21 +563,67 @@ For each $3\le n\le 6000$ we computed $\Phi(P_n)(\lambda)$ exactly over $\Q[\lam
 common divisor $g_n$ of the entries of $\Phi(P_n)-I$; by Lemma~\ref{lem:criterion}, $n-a(n)$ is the
 number of distinct roots of $g_n$. The result is exactly the set in Conjecture~\ref{conj:full}: $\deg g_n=F_k$ for
 $n=4F_k$ $(k=4,\dots,16)$, in agreement with Theorem~\ref{thm:main} (so these $g_n$ are squarefree), $g_n=\lambda-1$ for $n=33,53,106$, and $g_n=1$ otherwise. The run took
-six minutes with FLINT. We also checked Theorem~\ref{thm:main} symbolically for $k\le12$. All scripts used in this paper, including the certificate for Theorem~\ref{thm:rational}, are available at
+six minutes with FLINT. We also checked Theorem~\ref{thm:main} symbolically for $k\le12$.
+
+We extended the search to $n\le 50000$ by working modulo the prime $p=2^{31}-1$. This is rigorous in one
+direction. The polynomial $2^{\#_B(P_n)}(\Phi(P_n)_{11}-1)$ has integer coefficients and leading coefficient $\pm1$,
+because the $\lambda^n$ coefficient of $\Phi(P_n)_{11}$ is $\prod_i(-1/w_i)$. By Gauss's lemma, a primitive
+integer common factor of the entries of $\Phi(P_n)-I$ then has leading coefficient $\pm1$, so it keeps its degree
+modulo $p$. Hence $n-a(n)\le\deg\gcd_{\mathbb F_p}(\Phi_{11}-1,\Phi_{12},\Phi_{21})$, and a trivial
+gcd modulo $p$ proves that the spectrum is simple. (If $\Phi_{12}=\Phi_{21}=0$ and $\Phi_{11}=1$ then
+$\Phi_{22}=1$, as $\det\Phi=1$.) For $3\le n\le 50000$ the gcd modulo $p$ is trivial except at
+$n=4F_k$, where its degree is $F_k$, and at $n=33,53,106$, which are covered by the exact computation
+above (script \texttt{scan\_doubles\_modp.py}).
+
+All scripts used in this paper, including the certificate for Theorem~\ref{thm:rational}, are available at
 \url{https://github.com/oniondas/fibonacci-resistor-rings}.
 
 By Theorem~\ref{thm:rational}, Conjecture~\ref{conj:full} is equivalent to the following.
 
 \begin{conjecture}
-For $n>6000$ not of the form $4F_k$, $\Phi(P_n)(\lambda)\ne I$ for every irrational algebraic integer
+For $n>50000$ not of the form $4F_k$, $\Phi(P_n)(\lambda)\ne I$ for every irrational algebraic integer
 $\lambda$.
 \end{conjecture}
 
 We do not see how to settle this with the escape lemma alone: its constants depend on $\lambda$, and
-near the genuine double eigenvalues of length $4F_k$ the trace orbit can stay small for a long time. For $n$ with two
-Zeckendorf terms, $n=F_k+F_j$, the condition $\Phi(P_n)=I$ can be rewritten as the vanishing at
-index $k$ of a solution of the linear recurrence $u_{i+1}=x_iu_{i-1}+u_{i-2}$ with $u_j=0$; we have
-not been able to rule this out in general.
+near the genuine double eigenvalues of length $4F_k$ the trace orbit can stay small for a long time.
+
+Lengths with one Zeckendorf term are settled by Theorem~\ref{thm:fib}. For two terms with a small gap
+we can say more, for every pair of conductances and every $k$.
+
+\begin{theorem}\label{thm:twoterm}
+Let $a\neq b$ and $n=F_k+F_j$ with $j\ge2$ and $2\le k-j\le 6$. Then the $(a,b)$-Fibonacci ring of
+length $n$ has simple spectrum.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:zeck}, $\Phi(P_n)=M_jM_k$. Put $X=M_j$, $Y=M_{j+1}$ and $g=k-j$. Then
+$M_{j+i}=W_i$, where $W_0=X$, $W_1=Y$ and $W_{i+1}=W_{i-1}W_i$, so a double eigenvalue $\lambda$ gives
+$XW_g(X,Y)=I$. Since $0$ is a simple eigenvalue, $\lambda\neq0$, and by Lemma~\ref{lem:nonzero}
+$\tr[X,Y]-2=\mathcal I\neq0$. It therefore suffices to show that no pair $X,Y\in\SL(\C)$ with
+$\tr[X,Y]\ne2$ satisfies $XW_g(X,Y)=I$.
+
+For $g=2$ the relation is $X^2Y=I$, so $Y=X^{-2}$ commutes with $X$ and $\tr[X,Y]=2$. For $g=3$ it is
+$(XY)^2=I$; in $\SL$ this forces $XY=\pm I$, so again $X$ and $Y$ commute.
+
+For $g=4,5,6$ we use a normal form. If $\tr[X,Y]\neq2$ the pair has no common eigenvector (otherwise the
+commutator would be unipotent). Let $v$ be an eigenvector of $XY$, say $XYv=\mu v$. Then $v$ is not an
+eigenvector of $X$, so $e_1=v$, $e_2=-X^{-1}v$ is a basis, and the Cayley--Hamilton theorem gives
+\[
+X=\begin{pmatrix}x&-1\\1&0\end{pmatrix},\qquad Y=\begin{pmatrix}0&t\\-1/t&y\end{pmatrix},
+\qquad t=1/\mu,
+\]
+in this basis, with $x=\tr X$ and $y=\tr Y$. The entries of $XW_g-I$, cleared of powers of $t$, together with
+$u\,t\,(\tr[X,Y]-2)-1$, are polynomials in $x,y,t,u$. For $g=4,5,6$ their reduced Gr\"obner basis over
+$\Q$ is $\{1\}$ (supplementary script \texttt{two\_term\_groebner.py}), so they have no common complex zero.
+\end{proof}
+
+For $g=7$ the same system does have solutions with $\tr[X,Y]\ne2$, so beyond this point any argument
+has to use the particular traces $(x_j,x_{j+1},x_{j+2})(\lambda)$ of the Fibonacci orbit. All known exceptional
+lengths have at least three Zeckendorf terms: $4F_k=F_{k+2}+F_k+F_{k-2}$, $33=21+8+3+1$,
+$53=34+13+5+1$ and $106=89+13+3+1$. For general two-term $n=F_k+F_j$, the condition
+$\Phi(P_n)=I$ can be rewritten as the vanishing at index $k$ of a solution of the linear recurrence
+$u_{i+1}=x_iu_{i-1}+u_{i-2}$ with $u_j=0$; we have not been able to rule this out in general.
 
 \section{Acknowledgments}
 

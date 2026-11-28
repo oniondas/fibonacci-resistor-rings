@@ -1,5 +1,5 @@
 """Rigorous finite check for Theorem 1.4 (rational double eigenvalues of the (1,2) Fibonacci ring).
-For each lambda in 1..8: find a place (archimedean or 2-adic) where Lemma 5.3's hypotheses hold,
+For each lambda in 1..6: find a place (archimedean or 2-adic) where Lemma 5.3's hypotheses hold,
 verify them with exact rationals (archimedean logs with 60-digit mpmath and a safety margin),
 then check every n < F_K directly with exact matrix products."""
 from fractions import Fraction as Fr
@@ -61,7 +61,7 @@ def try_place(lam, place, top=26):
         G0 = sum(max(Lam[i], 0) for i in range(2, J0))
         bound = G0 + logk
         for K in range(max(J, J0 + 3), top - 2):
-            if ell[K-3] is None or ell[K-3] - 2*eta - c < 0: continue
+            if ell[K-3] is None or ell[K-3] - 2*eta - c < MARGIN: continue
             ok = True; slack = mp.inf
             if place == 'arch': slack = ell[K-3] - 2*eta - c
             for k in (K, K + 1):
