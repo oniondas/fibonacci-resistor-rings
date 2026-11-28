@@ -1,0 +1,648 @@
+\documentclass[12pt,reqno]{article}
+
+\usepackage[usenames]{color}
+\usepackage{amsmath,amssymb,amsthm,amsfonts}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,
+linkcolor=webgreen,
+filecolor=webbrown,
+citecolor=webgreen,
+urlcolor=webbrown]{hyperref}
+
+\definecolor{webgreen}{rgb}{0,.5,0}
+\definecolor{webbrown}{rgb}{.6,0,0}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\oddsidemargin}{.1in}
+\setlength{\evensidemargin}{.1in}
+\setlength{\topmargin}{-.1in}
+\setlength{\textheight}{8.4in}
+\setlength{\parskip}{0.45em}
+\setlist{itemsep=0.3em, topsep=0.35em}
+
+\newcommand{\seqnum}[1]{\href{https://oeis.org/#1}{\rm \underline{#1}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\SL}{\mathrm{SL}_2}
+
+\begin{document}
+
+\begin{center}
+\vskip 1cm{\LARGE\bf Degenerate Modes of Fibonacci Resistor Rings}
+\vskip 1cm
+\large
+Shounak Das\\
+Department of Electronics \& Telecommunication Engineering\\
+IIEST Shibpur\\
+India\\
+\href{mailto:shounakdas.contact@gmail.com}{\tt shounakdas.contact@gmail.com}
+\end{center}
+
+\vskip .2 in
+
+\begin{abstract}
+Place $n$ nodes on a ring and join consecutive nodes by conductances $a$ or $b$,
+following the Fibonacci word. Sequence \seqnum{A401899} of the OEIS counts the distinct
+eigenvalues of the resulting Laplacian (nodal admittance) matrix for $(a,b)=(1,2)$, and
+conjectures that a ring of length $4F_k$ has exactly $3F_k$ distinct eigenvalues for $k\ge 4$.
+We prove this conjecture for every pair of conductances $a\neq b$, and we identify the
+$F_k$ double eigenvalues as the roots of the trace of a transfer matrix. The proof uses only
+$2\times 2$ voltage--current transfer matrices, the Cayley--Hamilton theorem, and the Fricke
+invariant of the Fibonacci trace map. We also prove that rings of Fibonacci length have simple
+spectrum, and, for $(a,b)=(1,2)$, we determine every rational double eigenvalue for all ring lengths. This shows
+that the sporadic exceptions $n=33,53,106$ listed in the OEIS entry all come from the eigenvalue
+$\lambda=1$, and that $\lambda=1$ produces no others. Exact computation up to $n=6000$
+supports a complete description of the sequence, which we state as a conjecture.
+\end{abstract}
+
+\section{Introduction}
+
+Consider a ring of $n$ nodes $0,1,\dots,n-1$ in which node $i$ is joined to node $i+1 \pmod n$
+by a conductance $w_i>0$. Its Laplacian, the nodal admittance matrix of circuit theory,
+acts on node voltages $p=(p_0,\dots,p_{n-1})$ by
+\[
+(Lp)_j = w_{j-1}(p_j-p_{j-1}) + w_j(p_j-p_{j+1}) \qquad (\text{indices mod } n).
+\]
+Its eigenvalues are the normal-mode frequencies of the network (for instance the squared
+frequencies of a ring of masses and springs, or the decay rates of an RC ring).
+
+Let $f = ABAABABAABAAB\cdots$ be the Fibonacci word, the fixed point of the substitution
+$A\mapsto AB$, $B\mapsto A$ (OEIS \seqnum{A003849} with $0=A$, $1=B$). Given conductances
+$a,b>0$, we let $w_i = a$ if the $i$-th letter of $f$ (counting from $0$) is $A$ and $w_i=b$ if it
+is $B$. We call the resulting network the \emph{$(a,b)$-Fibonacci ring of length $n$};
+Figure~\ref{fig:ring} shows the case $(a,b)=(1,2)$, $n=12$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.42\textwidth]{fig1_ring12.pdf}
+\caption{The $(1,2)$-Fibonacci ring of length $12$. Edge $i$ joins nodes $i$ and $i+1$ and
+carries the $i$-th letter of the Fibonacci word.}
+\label{fig:ring}
+\end{figure}
+
+Sequence \seqnum{A401899} of the OEIS \cite{OEIS} is the number $a(n)$ of \emph{distinct} eigenvalues of the
+$(1,2)$-Fibonacci ring of length $n\ge 3$. Its terms begin
+\[
+3,4,5,6,7,8,9,10,11,\mathbf{9},13,14,\dots,
+\]
+so $a(n)=n$ for small $n$, but $a(12)=9$. The entry contains the following conjecture.
+
+\begin{conjecture}[OEIS \seqnum{A401899}]\label{conj:oeis}
+$a(4F_k) = 3F_k$ for $k\ge 4$, where $F_k$ are the Fibonacci numbers. Otherwise $a(n)=n$,
+except for a sparse set of $n$ $(33,53,106,\dots)$ with $a(n)=n-1$.
+\end{conjecture}
+
+Our main result proves the first part, for all conductances.
+
+\begin{theorem}\label{thm:main}
+Let $a\ne b$ be positive and $k\ge 4$. The $(a,b)$-Fibonacci ring of length $4F_k$ has exactly
+$F_k$ double eigenvalues, and all its other eigenvalues are simple. In particular it has exactly
+$3F_k$ distinct eigenvalues, and $a(4F_k)=3F_k$ for $k\ge 4$. The double eigenvalues are the
+$F_k$ roots of the polynomial $\tr \Phi(S_k)(\lambda)$ defined in Section~\ref{sec:tools}.
+\end{theorem}
+
+We also prove the following results.
+
+\begin{theorem}\label{thm:fib}
+For $a\ne b$ and every $k$ with $F_k\ge 3$, the $(a,b)$-Fibonacci ring of length $F_k$ has
+$F_k$ distinct eigenvalues.
+\end{theorem}
+
+\begin{theorem}\label{thm:rational}
+For the $(1,2)$-Fibonacci ring and every $n\ge 3$:
+\begin{enumerate}
+\item $\lambda=1$ is a double eigenvalue if and only if $n\in\{20,33,53,106\}$;
+\item $\lambda=2$ is a double eigenvalue if and only if $n=32$;
+\item no other rational number is ever a double eigenvalue.
+\end{enumerate}
+\end{theorem}
+
+Since $20=4F_5$ and $32=4F_6$, Theorem~\ref{thm:rational} and Corollary~\ref{cor:sporadic} show that the three sporadic values in
+Conjecture~\ref{conj:oeis} come from the single eigenvalue $\lambda=1$, which produces no others.
+Exact computation (Section~\ref{sec:computation}) shows that for $3\le n\le 6000$ the only
+lengths with a repeated eigenvalue are $4F_k$ and $33,53,106$. We therefore conjecture
+that the ``sparse set'' is finite:
+
+\begin{conjecture}\label{conj:full}
+$a(n)=n$ for all $n\ge 3$ except $a(4F_k)=3F_k$ $(k\ge4)$ and $a(33)=32$, $a(53)=52$, $a(106)=105$.
+\end{conjecture}
+
+Figure~\ref{fig:deg} summarizes the situation.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\textwidth]{fig4_degeneracies.pdf}
+\caption{The number $n-a(n)$ of double eigenvalues of the $(1,2)$-Fibonacci ring, for all
+$3\le n\le 6000$ with $n-a(n)>0$ (exact computation).}
+\label{fig:deg}
+\end{figure}
+
+The Fibonacci word, its transfer matrices and the Fibonacci trace map are classical tools in
+the spectral theory of one-dimensional quasicrystals
+\cite{KKT,Suto,DG,DEG}. Most of that work concerns the infinite chain or its periodic approximants
+(rings of length $F_k$). The point here is an exact, elementary count of degenerate modes on
+rings whose length is \emph{not} a Fibonacci number, where the word around the ring is not periodic.
+
+\section{Tools}\label{sec:tools}
+
+\subsection{Transfer matrices}
+
+Fix $\lambda\in\C$. Suppose $Lp=\lambda p$, and let $y_j = w_j(p_j-p_{j+1})$ be the current
+through edge $j$. The eigen-equation at node $j$ is Kirchhoff's current law with a ``leak''
+$\lambda p_j$ to ground, namely $y_j = y_{j-1}+\lambda p_j$, and Ohm's law gives
+$p_{j+1} = p_j - y_j/w_j$. Hence the state vector $s_j=(p_j,y_{j-1})^{\top}$ satisfies
+$s_{j+1}=T_{w_j}(\lambda)\,s_j$, where
+\[
+T_w(\lambda)=\begin{pmatrix}1-\lambda/w & -1/w\\ \lambda & 1\end{pmatrix},
+\qquad \det T_w(\lambda)=1 .
+\]
+This is the ABCD (transmission) matrix of one section of a ladder network (Figure~\ref{fig:twoport}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.7\textwidth]{fig2_twoport.pdf}
+\caption{One section of the ring as a two-port.}
+\label{fig:twoport}
+\end{figure}
+
+For a word $u=c_1c_2\cdots c_r$ over $\{A,B\}$ put
+$\Phi(u)=T_{c_r}\cdots T_{c_2}T_{c_1}$, where $T_A=T_a(\lambda)$ and $T_B=T_b(\lambda)$.
+Then $\Phi(uv)=\Phi(v)\Phi(u)$, and $\Phi(u)\in\SL(\Q(a,b)[\lambda])$.
+
+\begin{lemma}\label{lem:criterion}
+Let $W$ be the weight word of a ring of length $n$. For every $\lambda$, the multiplicity of
+$\lambda$ as an eigenvalue of $L$ equals $\dim\ker(\Phi(W)(\lambda)-I)\in\{0,1,2\}$.
+Consequently
+\[
+n-\#\{\text{distinct eigenvalues}\} = \#\{\lambda\in\C : \Phi(W)(\lambda)=I\}.
+\]
+\end{lemma}
+
+\begin{proof}
+An eigenvector determines $s_0$, and $s_0$ determines the eigenvector by propagation, so
+$x\mapsto s_0$ is an injective linear map from the eigenspace onto the vectors $v$ with
+$\Phi(W)v=v$ (going once round the ring must return the state to itself). Since $L$ is
+real symmetric, the dimension of the eigenspace is the multiplicity. The multiplicities add up
+to $n$ and are at most $2$, which gives the last formula.
+\end{proof}
+
+\subsection{Fibonacci words and the trace map}
+
+Let $S_1=B$, $S_2=A$ and $S_{j+1}=S_jS_{j-1}$. Then $|S_j|=F_j$ and $S_j$ is the prefix of
+length $F_j$ of $f$ for $j\ge2$. Put
+\[
+M_j=\Phi(S_j)(\lambda),\qquad x_j=\tr M_j .
+\]
+Because $\Phi$ reverses order, $M_{j+1}=M_{j-1}M_j$. We use two classical consequences:
+\begin{enumerate}
+\item (\emph{trace map}) $x_{j+1}=x_jx_{j-1}-x_{j-2}$ for $j\ge 3$, and also for $j=2$ once we set $x_0:=2$ (see below);
+\item (\emph{Fricke invariant}) the quantity
+$\mathcal I = x_{j-1}^2+x_j^2+x_{j+1}^2-x_{j-1}x_jx_{j+1}-4$ does not depend on $j$, and
+for $X=M_{j-1}$, $Y=M_{j}$ it equals $\tr(XYX^{-1}Y^{-1})-2$.
+\end{enumerate}
+Both are standard \cite{KKT,Goldman}: (1) follows from $\tr(XY)+\tr(XY^{-1})=\tr X\tr Y$ for
+$X,Y\in\SL$, and (2) is the Fricke identity
+$\tr[X,Y]=\tr^2X+\tr^2Y+\tr^2XY-\tr X\tr Y\tr XY-2$ together with the invariance of its right side
+under the trace map.
+
+A direct computation gives $x_1=2-\lambda/b$, $x_2=2-\lambda/a$ and
+$x_3=\lambda^2/(ab)-2\lambda(a+b)/(ab)+2$, hence
+\begin{equation}\label{eq:fricke}
+\mathcal I=\frac{\lambda^2(a-b)^2}{a^2b^2}.
+\end{equation}
+For $(a,b)=(1,2)$ this is $\lambda^2/4$. We define $x_0:=x_1x_2-x_3$; the formulas above give $x_0=2$
+(this is $\tr I$, consistent with $S_0$ being the empty word).
+
+\begin{lemma}\label{lem:nonzero}
+Let $a\ne b$ and $\lambda\ne0$. Then $\mathcal I\neq 0$, so consecutive matrices $M_{j-1},M_j$
+never commute. Moreover no two consecutive terms of $x_0,x_1,x_2,x_3$ vanish together.
+\end{lemma}
+
+\begin{proof}
+The first claim is \eqref{eq:fricke}: if $M_{j-1}$ and $M_j$ commute, the commutator trace is
+$2$ and $\mathcal I=0$. For the second, $x_0=2$; $x_1$ and $x_2$ vanish only at $2b$ and $2a$,
+which differ; and $x_3(2a)=4a^2/(ab)-4a(a+b)/(ab)+2=-2\neq0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\begin{lemma}\label{lem:word}
+For $k\ge 4$ the prefix of length $4F_k$ of $f$ is $W=S_kS_{k-1}S_kS_kS_{k-2}$.
+\end{lemma}
+
+\begin{proof}
+$S_{k+3}=S_{k+2}S_{k+1}=S_{k+1}S_kS_kS_{k-1}=S_kS_{k-1}S_kS_kS_{k-1}$, which has length
+$F_{k+3}=4F_k+F_{k-3}$. Since $S_{k-1}=S_{k-2}S_{k-3}$ (here $k\ge4$ is used), removing the last
+$F_{k-3}$ letters leaves $S_kS_{k-1}S_kS_kS_{k-2}$.
+\end{proof}
+
+Write $U=M_{k-1}$, $V=M_{k-2}$ and $C=M_k=VU$, and let $t=\tr C=x_k$. By
+Lemma~\ref{lem:word},
+\[
+\Phi(W)=V\,C\,C\,U\,C .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:criterion} we must show that $\Phi(W)(\lambda)=I$ holds for exactly $F_k$
+values of $\lambda$, namely the roots of $t$.
+
+\emph{Roots of $t$ give double eigenvalues.} If $t(\lambda)=0$ then $C^2=tC-I=-I$, so
+$\Phi(W)=V(-I)UC=-(VU)C=-C^2=I$.
+
+\emph{$t$ has $F_k$ distinct real roots.} Each $T_w$ has $\lambda$-linear part
+$\begin{psmallmatrix}-1/w&0\\1&0\end{psmallmatrix}$, so $t$ has degree $m=F_k$ in $\lambda$ with
+leading coefficient $\prod_i(-1/w_i)\ne0$. Consider the \emph{twisted} ring with $m$ nodes, weight
+word $S_k$ and boundary condition $p_{j+m}=i\,p_j$. Its Laplacian $L_{\rm tw}$ is an $m\times m$
+Hermitian matrix. By the transfer-matrix argument, $\lambda$ is an eigenvalue of $L_{\rm tw}$ if
+and only if $M_k(\lambda)$ has eigenvalue $i$. Since $\det M_k=1$, the other eigenvalue is then
+$-i$, so this happens exactly when $t(\lambda)=0$. Each eigenspace of $L_{\rm tw}$ is a line, since the
+$i$-eigenspace of a $2\times2$ matrix with eigenvalues $i\ne-i$ is a line. A Hermitian matrix all of
+whose eigenspaces are lines has $m$ distinct real eigenvalues. All of them are roots of $t$, and
+$\deg t=m$, so the roots of $t$ are exactly these $m$ distinct reals.
+
+\emph{No other double eigenvalues.} Suppose $\Phi(W)=I$ and $t\ne0$. From $VC^2UC=I$ and
+$C^{-1}=U^{-1}V^{-1}$ we get $VC^2U=U^{-1}V^{-1}$, that is $DC^2D=I$ with $D=UV$. So $C^2=D^{-2}$.
+Now $\tr D=\tr D^{-1}=t$, so Cayley--Hamilton gives $tC-I=tD^{-1}-I$. As $t\neq0$, $C=D^{-1}$, that is
+$VU=V^{-1}U^{-1}$, which means $V^2=U^{-2}$. With $r=\tr U$ and $s=\tr V$, Cayley--Hamilton gives
+$sV=rU^{-1}$.
+
+If $s\ne0$ then $V=(r/s)U^{-1}$; taking determinants, $V=\pm U^{-1}$. Then $U=M_{k-1}$ and
+$V=M_{k-2}$ commute, so $\lambda=0$ by Lemma~\ref{lem:nonzero}. But $0$ is a simple eigenvalue
+of the Laplacian of a connected graph, a contradiction.
+
+If $s=0$ then $V^2=-I$, so $U^{-2}=-I$ and $rU^{-1}=0$, hence $r=0$. Thus $x_{k-1}=x_{k-2}=0$.
+Running the trace map backwards (it holds for $j\ge2$),
+$x_{j-3}=x_{j-1}x_{j-2}-x_j$ and $x_{j-4}=x_{j-2}x_{j-3}-x_{j-1}$, so two consecutive zeros
+$x_j=x_{j-1}=0$ force $x_{j-3}=x_{j-4}=0$. Descending, two consecutive zeros occur among
+$x_0,x_1,x_2,x_3$, contradicting Lemma~\ref{lem:nonzero}.
+
+Hence $\Phi(W)(\lambda)=I$ exactly at the $F_k$ roots of $t$ (see Figure~\ref{fig:spec} for $k=6$).
+\end{proof}
+
+\begin{remark}
+That $\tr M_k$ has $F_k$ simple real roots is an instance of Floquet theory for periodic Jacobi
+matrices (the roots are the eigenvalues of the period-$F_k$ operator at quasi-momentum $\pi/2$
+per period); see Teschl~\cite[Ch.~7]{Teschl}. We include the short argument to keep the paper
+self-contained.
+\end{remark}
+
+\begin{remark}
+For $k=3$ the prefix $ABAABABA$ of length $8$ is not of the form in Lemma~\ref{lem:word}, and
+indeed $a(8)=8$. If $a=b$ the ring is uniform, its eigenvalues are $2a(1-\cos(2\pi j/n))$, and
+$a(n)=\lfloor n/2\rfloor+1$.
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\textwidth]{fig3_spectrum32.pdf}
+\caption{The spectrum of the $(1,2)$-Fibonacci ring of length $32=4F_6$. The $8=F_6$ double
+eigenvalues (circled) are the roots of $\tr M_6$.}
+\label{fig:spec}
+\end{figure}
+
+\section{Rings of Fibonacci length}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fib}]
+The weight word of the ring of length $F_k$ is $S_k$. If $M_k=M_{k-2}M_{k-1}=I$, then
+$M_{k-2}=M_{k-1}^{-1}$ commutes with $M_{k-1}$, so $\lambda=0$ by Lemma~\ref{lem:nonzero}.
+But $0$ is a simple eigenvalue. By Lemma~\ref{lem:criterion} the spectrum is simple.
+\end{proof}
+
+\begin{remark}
+In the language of Floquet theory, Theorem~\ref{thm:fib} says that no spectral gap of the period-$F_k$
+approximant closes at quasi-momentum $0$. Gap-opening results of this kind for Fibonacci
+approximants are known in the physics and spectral-theory literature
+\cite{DEG,DG}; the two-line proof above is elementary.
+\end{remark}
+
+\section{Rational double eigenvalues}\label{sec:rational}
+
+Throughout this section $(a,b)=(1,2)$. Then $L$ has integer entries, so its characteristic
+polynomial is monic with integer coefficients and every eigenvalue is an algebraic integer. By
+Gershgorin's theorem the eigenvalues lie in $[0,6]$: the Fibonacci word has no factor
+$BB$ and starts with $A$, so every node, including node $0$, has total conductance at
+most $3$. Also $0$ is simple. So a rational double eigenvalue is an integer in $\{1,\dots,6\}$.
+
+\subsection{Zeckendorf factorization}
+
+\begin{lemma}\label{lem:zeck}
+Let $n=F_{k_1}+\dots+F_{k_r}$ be the Zeckendorf representation of $n$
+$(k_1>\dots>k_r\ge2$, $k_i-k_{i+1}\ge2)$, and let $P_n$ be the prefix of length $n$ of $f$. Then
+$P_n=S_{k_1}S_{k_2}\cdots S_{k_r}$ and $\Phi(P_n)=M_{k_r}\cdots M_{k_2}M_{k_1}$.
+\end{lemma}
+
+Recall that every $n\ge1$ has a unique such representation \cite{Zeck}.
+
+\begin{proof}
+Let $m=n-F_{k_1}<F_{k_1-1}$. The word $f$ begins with $S_{k_1+1}=S_{k_1}S_{k_1-1}$, and $S_{k_1-1}$ is
+itself a prefix of $f$. Hence $P_n=S_{k_1}P_m$, and we conclude by induction on $r$.
+\end{proof}
+
+\subsection{An escape lemma}
+
+Fix $\lambda\in\Q$ and an absolute value $|\cdot|$ on $\Q$: either the usual one (the
+\emph{archimedean case}) or the $2$-adic one, $|q|_2=2^{-v_2(q)}$ (the \emph{$2$-adic case}).
+For a $2\times2$ matrix $X$ let $N(X)$ be the Frobenius norm $(\sum|X_{ij}|^2)^{1/2}$ in the archimedean
+case and $\max|X_{ij}|_2$ in the $2$-adic case, and put
+\[
+\kappa=\sqrt2,\ \eta=\log\tfrac43,\ \beta=\tfrac53 \quad\text{(archimedean)},\qquad
+\kappa=1,\ \eta=0,\ \beta=0 \quad\text{($2$-adic)}.
+\]
+In both cases $N(XY)\le N(X)N(Y)$, $|\tr X|\le\kappa N(X)$, and $N(X^{-1})=N(X)$ when $\det X=1$
+(the inverse is the adjugate, which has the same entries up to sign and order).
+Write $\alpha_j=|x_j|$, $\ell_j=\log\alpha_j$, $\Lambda_j=\log N(M_j)$ and $\rho_j=N(M_j)/\alpha_j$.
+We use the identity
+\begin{equation}\label{eq:rec}
+M_{j+1}=x_jM_{j-1}-M_{j-2}^{-1}\qquad(j\ge3),
+\end{equation}
+which follows from $M_{j+1}=M_{j-1}M_{j}=M_{j-1}M_{j-2}M_{j-1}$ and the identity
+$XYX=\tr(XY)X-Y^{-1}$ for $X,Y\in\SL$ (Cayley--Hamilton applied to $XY$, multiplied on the right by
+$Y^{-1}$), with $\tr(M_{j-1}M_{j-2})=\tr M_j=x_j$.
+
+\begin{lemma}[Growth]\label{lem:growth}
+Suppose that for some $J\ge4$
+\[
+0<\alpha_{J-2}\le\alpha_{J-1}\le\alpha_J
+\quad\text{and}\quad
+\alpha_{J-1}\ge4\ \text{(archimedean)},\ \ \alpha_{J-1}>1\ \text{($2$-adic)}.
+\]
+Put $J_0=J-2$ and $c=\log\max(\rho_{J-2},\rho_{J-1},\rho_J)+\beta$. Then:
+\begin{enumerate}
+\item[(i)] $(\alpha_j)_{j\ge J_0}$ is nondecreasing;
+\item[(ii)] $\ell_{j+1}\ge\ell_j+\ell_{j-1}-\eta$ for all $j\ge J$;
+\item[(iii)] $\Lambda_j\le\ell_j+c$ for all $j\ge J_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $\varepsilon_j=\alpha_{j-2}/(\alpha_j\alpha_{j-1})$.
+
+\emph{Archimedean case.} We show by induction that $\alpha_{j-1}\ge4$ and $\alpha_{j-2}\le\alpha_j$ for
+$j\ge J$; then the trace map gives $\alpha_{j+1}\ge\alpha_j\alpha_{j-1}-\alpha_{j-2}\ge4\alpha_j-\alpha_j=3\alpha_j$.
+At $j=J$ this is the hypothesis, and the inequality $\alpha_{j+1}\ge3\alpha_j$ carries both conditions to
+$j+1$. This proves (i), and also $\varepsilon_j\le1/\alpha_{j-1}\le1/4$. From
+$\alpha_{j+1}\ge\alpha_j\alpha_{j-1}(1-\varepsilon_j)$ and $\log(1-\varepsilon)\ge-\log\frac43$ for
+$\varepsilon\le\frac14$ we get (ii). For (iii), \eqref{eq:rec} gives
+$N(M_{j+1})\le\alpha_jN(M_{j-1})+N(M_{j-2})$, so
+\[
+\rho_{j+1}\le\frac{\alpha_j\alpha_{j-1}\rho_{j-1}+\alpha_{j-2}\rho_{j-2}}{\alpha_j\alpha_{j-1}(1-\varepsilon_j)}
+\le\max(\rho_{j-1},\rho_{j-2})\,\frac{1+\varepsilon_j}{1-\varepsilon_j}.
+\]
+Hence $r_j=\max(\rho_{j-2},\rho_{j-1},\rho_j)$ satisfies $r_{j+1}\le r_j(1+\varepsilon_j)/(1-\varepsilon_j)$
+for $j\ge J$. Since $\alpha_{J-1},\alpha_J\ge4$ and $\alpha_{j}\ge 4\cdot3^{\,j-J}$, we have
+$\sum_{j\ge J}\varepsilon_j\le\frac14+\frac14+\frac1{12}+\frac1{36}+\dots=\frac58$, and
+$\log\frac{1+\varepsilon}{1-\varepsilon}\le\frac{2\varepsilon}{1-\varepsilon}\le\frac83\varepsilon$ for
+$\varepsilon\le\frac14$. So $\rho_j\le r_Je^{5/3}$ for all $j\ge J_0$, which is (iii).
+
+\emph{$2$-adic case.} By induction, if $\alpha_{j-2}\le\alpha_j$ and $\alpha_{j-1}>1$, then
+$\alpha_j\alpha_{j-1}>\alpha_j\ge\alpha_{j-2}$, so the ultrametric inequality gives
+$\alpha_{j+1}=\alpha_j\alpha_{j-1}$ exactly, and $\alpha_{j+1}>\alpha_j$. This gives (i) and (ii)
+with $\eta=0$. From \eqref{eq:rec},
+$N(M_{j+1})\le\max(\alpha_jN(M_{j-1}),N(M_{j-2}))$, so
+$\rho_{j+1}\le\max(\rho_{j-1},\rho_{j-2}\varepsilon_j)\le\max(\rho_{j-1},\rho_{j-2})$ since $\varepsilon_j<1$.
+Hence $\rho_j\le\max(\rho_{J-2},\rho_{J-1},\rho_J)$ for $j\ge J_0$, which is (iii).
+\end{proof}
+
+\begin{lemma}[Escape]\label{lem:escape}
+Assume the hypotheses of Lemma~\ref{lem:growth}, and put
+$G_0=\sum_{i=2}^{J_0-1}\max(\Lambda_i,0)$ and
+\[
+D(k,t)=\ell_k-\sum_{i=1}^{t}\ell_{k-2i}-tc .
+\]
+Suppose there is $K\ge J+1$ such that
+\begin{enumerate}
+\item[(a)] $\ell_{K-3}\ge c+2\eta$, and
+\item[(b)] $D(k,t)>G_0+\log\kappa$ for $k\in\{K,K+1\}$ and all integers $0\le t\le (k-J_0)/2$.
+\end{enumerate}
+Then $\Phi(P_n)(\lambda)\neq I$ for every $n\ge F_K$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: (b) holds for all $k\ge K$.} Let $k\ge K+2$. For $t=0$, $D(k,0)=\ell_k\ge\ell_K=D(K,0)$
+by Lemma~\ref{lem:growth}(i). For $t\ge1$,
+\[
+D(k,t)-D(k-2,t-1)=\ell_k-2\ell_{k-2}-c\ \ge\ (\ell_{k-1}-\eta)-\ell_{k-2}-c\ \ge\ \ell_{k-3}-2\eta-c\ \ge\ 0,
+\]
+using Lemma~\ref{lem:growth}(ii) twice (valid as $k-2\ge K\ge J$), then (i) and (a)
+(valid as $k-3\ge K-1>K-3\ge J_0$). Since $t-1\le(k-2-J_0)/2$, induction on $k$ gives the claim.
+
+\emph{Step 2.} Suppose $\Phi(P_n)=I$ with $n\ge F_K$, and let $n=F_{k_1}+\dots+F_{k_r}$ be its Zeckendorf
+representation. Then $k_1\ge K$, and $r\ge2$ by Theorem~\ref{thm:fib}. By Lemma~\ref{lem:zeck},
+$M_{k_1}=(M_{k_r}\cdots M_{k_2})^{-1}$, so
+\[
+\ell_{k_1}\le\log\kappa+\log N(M_{k_r}\cdots M_{k_2})\le\log\kappa+\sum_{i=2}^{r}\Lambda_{k_i}.
+\]
+Call an index \emph{large} if it is at least $J_0$, and let $t$ be the number of large indices among
+$k_2,\dots,k_r$. They are $k_2,\dots,k_{t+1}$, and $k_{i+1}\le k_1-2i$. Since $k_{t+1}\ge J_0$, we have
+$t\le(k_1-J_0)/2$. By Lemma~\ref{lem:growth}(i),(iii),
+$\sum_{i=2}^{t+1}\Lambda_{k_i}\le\sum_{i=1}^{t}(\ell_{k_1-2i}+c)$. The small indices are pairwise
+non-adjacent elements of $\{2,\dots,J_0-1\}$, so their $\Lambda$'s add up to at most $G_0$. Therefore
+$D(k_1,t)\le G_0+\log\kappa$, contradicting Step~1.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rational}]
+By the remark at the start of this section it suffices to treat $\lambda\in\{1,\dots,6\}$.
+For each one, Table~\ref{tab:escape} gives a place and indices $J,K$ for which the hypotheses of
+Lemmas~\ref{lem:growth} and~\ref{lem:escape} hold. These are finitely many inequalities between
+explicit rational numbers and their logarithms, checked by the supplementary script
+\texttt{escape\_check.py}, with exact rational arithmetic and $60$-digit logarithms with a safety
+margin. So no $n\ge F_K$ has $\Phi(P_n)(\lambda)=I$, and the same script checks every $n<F_K$ by exact
+matrix products. The solutions are listed in the last column.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccccl}
+\toprule
+$\lambda$ & place & $J$ & $K$ & $F_K$ & $n<F_K$ with $\Phi(P_n)(\lambda)=I$\\
+\midrule
+1 & $2$-adic & 10 & 15 & 610 & 20, 33, 53, 106\\
+2 & archimedean & 12 & 19 & 4181 & 32\\
+3 & archimedean & 6 & 13 & 233 & none\\
+4 & archimedean & 5 & 12 & 144 & none\\
+5 & archimedean & 7 & 15 & 610 & none\\
+6 & archimedean & 5 & 12 & 144 & none\\
+\bottomrule
+\end{tabular}
+\caption{Data for the proof of Theorem~\ref{thm:rational}.}
+\label{tab:escape}
+\end{table}
+
+\begin{remark}
+For $\lambda=1$ the usual absolute value does not work: the traces
+\[
+\tfrac32,\ 1,\ -\tfrac12,\ -2,\ 0,\ \tfrac12,\ 2,\ 1,\ \tfrac32,\ -\tfrac12,\ -\tfrac74,\ -\tfrac58,\ \tfrac{51}{32},\ \tfrac{193}{256},\ \dots
+\]
+stay small for a long time. Their $2$-adic sizes, however, grow like Fibonacci numbers:
+$v_2(x_j)=-F_{j-8}$ for $8\le j\le 34$ (checked), and for all $j\ge 10$ by the proof of Lemma~\ref{lem:growth}. This is the $2$-adic case of Lemma~\ref{lem:growth} with $J=10$.
+\end{remark}
+
+
+\begin{corollary}\label{cor:sporadic}
+$a(33)=32$, $a(53)=52$ and $a(106)=105$, and in each case the unique double eigenvalue is $\lambda=1$.
+\end{corollary}
+
+\begin{proof}
+For these $n$ the greatest common divisor over $\Q[\lambda]$ of the entries of $\Phi(P_n)-I$ is
+$\lambda-1$ (exact computation).
+\end{proof}
+
+\section{Other conductances and a symmetry}
+
+Put $R(t)=\begin{psmallmatrix}1-t&-t\\1&1\end{psmallmatrix}$. For $\lambda\ne0$ one checks
+$\operatorname{diag}(1,1/\lambda)\,T_w(\lambda)\,\operatorname{diag}(1,\lambda)=R(\lambda/w)$. Hence:
+
+\begin{proposition}\label{prop:uv}
+Whether $\lambda\ne0$ is a double eigenvalue of the $(a,b)$-ring of length $n$ depends only on the
+point $(u,v)=(\lambda/a,\lambda/b)$. In particular only the ratio $b/a$ matters, up to scaling $\lambda$.
+\end{proposition}
+
+\begin{proposition}\label{prop:sign}
+If two parameter points have traces $(x_1',x_2',x_3')=(-x_1,-x_2,x_3)$ and $\mathcal I\ne0$, then for
+every $n$ the matrix $\Phi'(P_n)$ is conjugate to $(-1)^n\Phi(P_n)$.
+\end{proposition}
+
+\begin{proof}
+When $\mathcal I\neq 0$ the pair $(X,Y)=(R(u),R(v))$ is irreducible and is determined up to simultaneous
+conjugation by $(\tr X,\tr Y,\tr XY)$ \cite{CS,Goldman}. The pairs $(X',Y')$ and $(-X,-Y)$ have the same
+three traces, and a word of length $n$ in $(-X,-Y)$ is $(-1)^n$ times the same word in $(X,Y)$.
+\end{proof}
+
+An exact search over all coprime $1\le a,b\le 12$ and $n\le1000$ found double eigenvalues outside
+$n=4F_k$ for only three ratios, always at a single integer $\lambda$ (Table~\ref{tab:ab}).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccl}
+\toprule
+$(a,b)$ & $\lambda$ & traces $(x_1,x_2,x_3)$ & $n\ne 4F_k$ with a double eigenvalue \\
+\midrule
+$(1,2)$ & $1$ & $(\tfrac32,1,-\tfrac12)$ & $33,\ 53,\ 106$\\
+$(7,6)$ & $21$ & $(-\tfrac32,-1,-\tfrac12)$ & $43,\ 106$\\
+$(8,7)$ & $28$ & $(-2,-\tfrac32,1)$ & $54,\ 86,\ 172$\\
+\bottomrule
+\end{tabular}
+\caption{Exceptional double eigenvalues for coprime $a,b\le12$ and $n\le 1000$
+(lists complete up to $n=2000$).}
+\label{tab:ab}
+\end{table}
+
+The $(7,6)$ row is the sign flip of the $(1,2)$ row (Proposition~\ref{prop:sign}), which exchanges
+$\Phi=I$ and $\Phi=-I$ at odd lengths; at $\lambda=1$ the $(1,2)$-ring has $\Phi(P_n)=-I$ for $n\le 3000$ only at
+$n=10,43$. Numerically, the exceptional lengths of the $(8,7)$ row are the images of those of the
+$(1,2)$ row under $n\mapsto n+\#_A(P_n)$, the length map of the substitution
+$A\mapsto AB$, $B\mapsto A$ ($33\mapsto54$, $53\mapsto86$, $106\mapsto172$).
+At $\lambda=28$ the pair $(\Phi(AB),\Phi(A))$ has the traces of the $(1,2)$ pair at $\lambda=1$
+with the second generator negated, so the matrices agree up to the sign $(-1)^{\#_B(P_n)}$, which is
+$+1$ for $n=33,53,106$; we have not proved that the $(8,7)$ list is complete. All three
+points have $\mathcal I=1/4$. Ratios such as $1{:}3$, $2{:}3$ and $1{:}4$ produce no exceptions at all.
+
+\section{Computations and open problems}\label{sec:computation}
+
+For each $3\le n\le 6000$ we computed $\Phi(P_n)(\lambda)$ exactly over $\Q[\lambda]$ and the greatest
+common divisor $g_n$ of the entries of $\Phi(P_n)-I$; by Lemma~\ref{lem:criterion}, $n-a(n)$ is the
+number of distinct roots of $g_n$. The result is exactly the set in Conjecture~\ref{conj:full}: $\deg g_n=F_k$ for
+$n=4F_k$ $(k=4,\dots,16)$, in agreement with Theorem~\ref{thm:main} (so these $g_n$ are squarefree), $g_n=\lambda-1$ for $n=33,53,106$, and $g_n=1$ otherwise. The run took
+six minutes with FLINT. We also checked Theorem~\ref{thm:main} symbolically for $k\le12$. All scripts used in this paper, including the certificate for Theorem~\ref{thm:rational}, are available at
+\url{https://github.com/oniondas/fibonacci-resistor-rings}.
+
+By Theorem~\ref{thm:rational}, Conjecture~\ref{conj:full} is equivalent to the following.
+
+\begin{conjecture}
+For $n>6000$ not of the form $4F_k$, $\Phi(P_n)(\lambda)\ne I$ for every irrational algebraic integer
+$\lambda$.
+\end{conjecture}
+
+We do not see how to settle this with the escape lemma alone: its constants depend on $\lambda$, and
+near the genuine double eigenvalues of length $4F_k$ the trace orbit can stay small for a long time. For $n$ with two
+Zeckendorf terms, $n=F_k+F_j$, the condition $\Phi(P_n)=I$ can be rewritten as the vanishing at
+index $k$ of a solution of the linear recurrence $u_{i+1}=x_iu_{i-1}+u_{i-2}$ with $u_j=0$; we have
+not been able to rule this out in general.
+
+\section{Acknowledgments}
+
+The author used Anthropic's Claude to help find and develop the proofs and to carry out the
+computations.
+
+\begin{thebibliography}{9}
+
+\bibitem{CS}
+M. Culler and P. B. Shalen,
+Varieties of group representations and splittings of $3$-manifolds,
+\emph{Ann. of Math.} \textbf{117} (1983), 109--146.
+
+\bibitem{DEG}
+D. Damanik, M. Embree, and A. Gorodetski,
+Spectral properties of Schr\"odinger operators arising in the study of quasicrystals,
+in J. Kellendonk, D. Lenz, and J. Savinien, eds.,
+\emph{Mathematics of Aperiodic Order}, Progr. Math., Vol.~309, Birkh\"auser, 2015, pp.~307--370.
+
+\bibitem{DG}
+D. Damanik and A. Gorodetski,
+Spectral and quantum dynamical properties of the weakly coupled Fibonacci Hamiltonian,
+\emph{Comm. Math. Phys.} \textbf{305} (2011), 221--277.
+
+\bibitem{Goldman}
+W. M. Goldman,
+Trace coordinates on Fricke spaces of some simple hyperbolic surfaces,
+in A. Papadopoulos, ed., \emph{Handbook of Teichm\"uller Theory}, Vol.~II,
+IRMA Lect. Math. Theor. Phys., Vol.~13, European Mathematical Society, 2009, pp.~611--684.
+
+\bibitem{KKT}
+M. Kohmoto, L. P. Kadanoff, and C. Tang,
+Localization problem in one dimension: mapping and escape,
+\emph{Phys. Rev. Lett.} \textbf{50} (1983), 1870--1872.
+
+\bibitem{OEIS}
+N. J. A. Sloane et al.,
+The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org}.
+
+\bibitem{Teschl}
+G. Teschl,
+\emph{Jacobi Operators and Completely Integrable Nonlinear Lattices},
+Math. Surveys Monogr., Vol.~72, American Mathematical Society, 2000.
+
+\bibitem{Suto}
+A. S\"ut\H{o},
+Singular continuous spectrum on a Cantor set of zero Lebesgue measure for the Fibonacci Hamiltonian,
+\emph{J. Stat. Phys.} \textbf{56} (1989), 525--531.
+
+\bibitem{Zeck}
+E. Zeckendorf,
+Repr\'esentation des nombres naturels par une somme de nombres de Fibonacci ou de nombres de Lucas,
+\emph{Bull. Soc. Roy. Sci. Li\`ege} \textbf{41} (1972), 179--182.
+
+\end{thebibliography}
+
+\bigskip
+\hrule
+\bigskip
+
+\noindent 2020 {\it Mathematics Subject Classification}: Primary 05C50; Secondary 15A18, 11B39, 47B36, 68R15, 94C05.
+
+\noindent \emph{Keywords:} Fibonacci word, weighted cycle, graph Laplacian, transfer matrix,
+trace map, Fricke invariant, resistor network.
+
+\bigskip
+\hrule
+\bigskip
+
+\noindent (Concerned with sequences \seqnum{A000045}, \seqnum{A003849}, and \seqnum{A401899}.)
+
+\end{document}
