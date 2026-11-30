@@ -1,0 +1,20 @@
+LIB "primdec.lib";
+ring r=0,(t,w,x,y,z),dp;
+matrix X[2][2]=x,-1,1,0;
+matrix Y[2][2]=0,t,-w,y;
+matrix Xi[2][2]=0,1,-1,x;
+matrix Yi[2][2]=y,-t,w,0;
+proc run(int g){
+  matrix A=X; matrix B=Y; matrix C;
+  int i; for(i=2;i<=g;i++){ C=A*B; A=B; B=C; }   // W_i = W_{i-2} W_{i-1}
+  if(g==0){B=X;} if(g==1){B=Y;}
+  matrix E=X*B; E[1,1]=E[1,1]-1; E[2,2]=E[2,2]-1;
+  ideal J=E[1,1],E[1,2],E[2,1],E[2,2],t*w-1,z-t-w;
+  matrix K=X*Y*Xi*Yi; poly Ic=trace(K)-2;
+  def S=sat(J,Ic); if(typeof(S)=="list"){J=S[1];}else{J=S;}
+  ideal Je=eliminate(J,t*w);
+  print("g="+string(g)); print(Je);
+  list P=minAssGTZ(Je); print(P);
+}
+run(7); run(9);
+quit;

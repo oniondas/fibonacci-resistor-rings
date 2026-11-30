@@ -67,10 +67,18 @@ $2\times 2$ voltage--current transfer matrices, the Cayley--Hamilton theorem, an
 invariant of the Fibonacci trace map. We also prove that rings of Fibonacci length have simple
 spectrum, and, for $(a,b)=(1,2)$, we determine every rational double eigenvalue for all ring lengths. This shows
 that the sporadic exceptions $n=33,53,106$ listed in the OEIS entry all come from the eigenvalue
-$\lambda=1$, and that $\lambda=1$ produces no others. No ring of length $F_k+F_j$ with
-$2\le k-j\le6$ has a repeated eigenvalue. Exact computation up to $n=6000$, extended by a rigorous
-modular computation to $n=50000$, supports a complete description of the sequence, which we state
-as a conjecture.
+$\lambda=1$, and that $\lambda=1$ produces no others. We explain these three exceptions by explicit
+matrix identities: at $\lambda=1$ the transfer matrix of the Fibonacci block of length $5$ has order $4$ and that
+of a single $a$-edge has order $6$. In general, whenever $\tr\Phi(S_k)=0$ and $\tr\Phi(S_{k-3})=1$
+(transfer matrices of orders $4$ and $6$), the rings of lengths $3L_k$,
+$3L_k+4F_k$ and $6L_k+8F_k$ are degenerate ($L_k$ the Lucas numbers). The same identities give
+degenerate rings of lengths other than $4F_k$ for the conductance ratios $6/7$ and $7/8$, for irrational
+algebraic ratios, and, at one ratio, for eight such lengths at once.
+No ring of length $F_k+F_j$ with
+$k-j\in\{2,\dots,6,8,10\}$ has a repeated eigenvalue, and exact counterexamples show that the
+gaps $k-j=7$ and $9$ cannot be added for general conductances. Exact computation up to $n=6000$, extended by a rigorous
+modular computation to $n=50000$, supports a complete description of the sequence for $(a,b)=(1,2)$,
+which we state as a conjecture.
 \end{abstract}
 
 \section{Introduction}
@@ -137,15 +145,36 @@ For the $(1,2)$-Fibonacci ring and every $n\ge 3$:
 
 Since $20=4F_5$ and $32=4F_6$, Theorem~\ref{thm:rational} and Corollary~\ref{cor:sporadic} show that the three sporadic values in
 Conjecture~\ref{conj:oeis} come from the single eigenvalue $\lambda=1$, which produces no others.
+Section~\ref{sec:mechanism} explains \emph{why} $\lambda=1$ is special. Let $L_k=F_{k-1}+F_{k+1}$ be the
+Lucas numbers and $x_j=\tr\Phi(S_j)$ the traces of Section~\ref{sec:tools}.
+
+\begin{theorem}[see Theorem~\ref{thm:family}]\label{thm:intro-family}
+Let $a\ne b$, $k\ge5$, and suppose that $\lambda$ satisfies $x_k(\lambda)=0$ and $x_{k-3}(\lambda)=1$. Then
+$\lambda$ is a double eigenvalue of the $(a,b)$-Fibonacci rings of lengths
+\[
+4F_k,\quad 3L_k,\quad 3L_k+4F_k,\quad 6L_k+8F_k,
+\]
+and also $F_{k+2}+F_{k-5}$ if $k\ge7$.
+\end{theorem}
+
+For $(a,b)=(1,2)$ and $\lambda=1$ one has $x_5=0$ and $x_2=1$, and $k=5$ gives exactly $20,33,53,106$.
+So the three sporadic lengths are the first member of an infinite family of identities, not accidents.
+For other conductance ratios these identities do produce degenerate rings of lengths other than $4F_k$
+(Section~\ref{sec:other}); which lengths occur depends on the ratio, and for the ratio $2$ only $33$, $53$
+and $106$ arise.
+
 Computation (Section~\ref{sec:computation}) shows that for $3\le n\le 50000$ the only
 lengths with a repeated eigenvalue are $4F_k$ and $33,53,106$. The computation is exact over $\Q$ for
 $n\le 6000$ and modular, but still rigorous, beyond that. Theorem~\ref{thm:twoterm} rules out every
-length $F_k+F_j$ with $2\le k-j\le6$, for all $k$. We therefore conjecture that the ``sparse set'' is
+length $F_k+F_j$ with $k-j\in\{2,\dots,6,8,10\}$, for all $k$. We therefore conjecture that the ``sparse set'' is
 finite:
 
 \begin{conjecture}\label{conj:full}
 $a(n)=n$ for all $n\ge 3$ except $a(4F_k)=3F_k$ $(k\ge4)$ and $a(33)=32$, $a(53)=52$, $a(106)=105$.
 \end{conjecture}
+
+Only the part $a(4F_k)=3F_k$ of Conjecture~\ref{conj:oeis} is proved here; Conjecture~\ref{conj:full}
+remains open.
 
 Figure~\ref{fig:deg} summarizes the situation.
 
@@ -507,7 +536,100 @@ For these $n$ the greatest common divisor over $\Q[\lambda]$ of the entries of $
 $\lambda-1$ (exact computation).
 \end{proof}
 
-\section{Other conductances and a symmetry}
+That $\lambda=1$ is a double eigenvalue for these three lengths also follows by hand from
+Corollary~\ref{cor:oeis} below; the computation is needed only to show that it is the only one.
+
+\section{Where 33, 53 and 106 come from}\label{sec:mechanism}
+
+In this section $a,b$ are arbitrary and $\lambda$ is fixed. We work on the curve $x_k(\lambda)=0$, where
+$M_k$ has order $4$ in $\SL$; this is the curve behind Theorem~\ref{thm:main}.
+
+\begin{lemma}[Mirror identities]\label{lem:mirror}
+Let $k\ge4$ and $x_k(\lambda)=0$. Put $Q=M_k$, $X=M_{k-1}$, $Z=M_{k-3}$ and $Y=QXQ^{-1}$. Then $Q^2=-I$ and
+\[
+M_{k-2}=QX^{-1},\quad Z=-X^2Q,\quad M_{k+1}=XQ=-M_{k-2}^{-1},\quad M_{k+2}=-Y,\quad M_{k+3}=Z.
+\]
+Moreover $QY=XQ$, $X^2=ZQ$ and $Y^2=QZ$.
+\end{lemma}
+
+\begin{proof}
+By Cayley--Hamilton $Q^2=(\tr Q)Q-I=-I$, so $Q^{-1}=-Q$. From $M_k=M_{k-2}M_{k-1}$ we get $M_{k-2}=QX^{-1}$,
+and from $M_{k-1}=M_{k-3}M_{k-2}$ we get $Z=X(QX^{-1})^{-1}=X^2Q^{-1}=-X^2Q$. Next
+$M_{k+1}=M_{k-1}M_k=XQ$, and $-M_{k-2}^{-1}=-XQ^{-1}=XQ$. Then $M_{k+2}=M_kM_{k+1}=QXQ=(QXQ^{-1})Q^2=-Y$ and
+$M_{k+3}=M_{k+1}M_{k+2}=XQ\cdot QXQ=-X^2Q=Z$. Finally $QY=Q^2XQ^{-1}=XQ$, $X^2=-ZQ^{-1}=ZQ$, and
+$Y^2=QX^2Q^{-1}=QZQQ^{-1}=QZ$.
+\end{proof}
+
+The name refers to $M_{k+3}=M_{k-3}$ and $M_{k+1}=-M_{k-2}^{-1}$: on this curve the orbit of transfer
+matrices is reflected about the index $k$. The lemma gives Theorem~\ref{thm:main}'s easy half again
+in one line: $4F_k=F_{k+2}+F_k+F_{k-2}$, so by Lemma~\ref{lem:zeck}
+$\Phi(P_{4F_k})=M_{k-2}M_kM_{k+2}=QX^{-1}\cdot Q\cdot(-Y)=-QX^{-1}(XQ)=-Q^2=I$.
+
+\begin{theorem}\label{thm:family}
+Let $k\ge5$ and $x_k(\lambda)=0$, and put $Z=M_{k-3}$, so that $\tr Z=x_{k-3}$.
+\begin{enumerate}
+\item[(a)] $\Phi(P_n)=-Z^3$ for $n=3L_k=F_{k+3}+F_{k+1}+F_{k-1}+F_{k-3}$ and for
+$n=3L_k+4F_k=F_{k+4}+F_{k+2}+F_k+F_{k-3}$.
+\item[(b)] $\Phi(P_n)=Z^3$ for $n=3L_k+2F_k=F_{k+4}+F_{k+1}+F_{k-3}$.
+\item[(c)] If $k\ge7$, then $\Phi(P_n)=-Z^3$ for $n=F_{k+2}+F_{k-5}$, and $\Phi(P_n)=Z^3$ for
+$n=F_k+6F_{k-1}=F_{k+3}+F_{k-2}+F_{k-5}$.
+\item[(d)] $\Phi(P_n)=-Z\,XQ\,Z^3\,YZ$ for $n=6L_k+8F_k=F_{k+6}+F_{k+2}+F_{k-1}+F_{k-3}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The Zeckendorf representations are checked with $F_{k+3}+F_{k-3}=2L_k$ and similar identities, and all
+indices are at least $2$ under the stated bounds on $k$. Continuing Lemma~\ref{lem:mirror} forwards,
+$M_{k+4}=M_{k+2}M_{k+3}=-YZ$, $M_{k+5}=M_{k+3}M_{k+4}=-ZYZ$ and $M_{k+6}=M_{k+4}M_{k+5}=YZ^2YZ$; backwards,
+$M_{k-4}=M_{k-2}Z^{-1}=QX^{-1}Z^{-1}$ and, for $k\ge6$, $M_{k-5}=ZM_{k-4}^{-1}=Z^2XQ^{-1}=-Z^2XQ$.
+By Lemma~\ref{lem:zeck}, and using $X^2Q=-Z$, $QY=XQ$ and $Y^2=QZ$:
+\begin{align*}
+\Phi(P_{3L_k})&=M_{k-3}M_{k-1}M_{k+1}M_{k+3}=Z\,X\,XQ\,Z=Z(X^2Q)Z=-Z^3,\\
+\Phi(P_{3L_k+4F_k})&=M_{k-3}M_kM_{k+2}M_{k+4}=Z\,Q(-Y)(-YZ)=Z(QY^2)Z=ZQ^2Z^2=-Z^3,\\
+\Phi(P_{3L_k+2F_k})&=M_{k-3}M_{k+1}M_{k+4}=Z\,XQ\,(-YZ)=-ZX(QY)Z=-Z(X^2Q)Z=Z^3,\\
+\Phi(P_{F_{k+2}+F_{k-5}})&=M_{k-5}M_{k+2}=(-Z^2XQ)(-Y)=Z^2X(QY)=Z^2X^2Q=-Z^3,\\
+\Phi(P_{F_k+6F_{k-1}})&=M_{k-5}M_{k-2}M_{k+3}=(-Z^2XQ)(QX^{-1})Z=Z^2XX^{-1}Z=Z^3,\\
+\Phi(P_{6L_k+8F_k})&=M_{k-3}M_{k-1}M_{k+2}M_{k+6}=Z\,X(-Y)\,YZ^2YZ\\
+&=-ZX(QZ)Z^2YZ=-Z\,XQ\,Z^3\,YZ. \qedhere
+\end{align*}
+\end{proof}
+
+If $\tr Z=1$ then $Z^2=Z-I$ and $Z^3=-I$; if $\tr Z=-1$ then $Z^3=I$. In case (d), $Z^3=\sigma I$ with
+$\sigma=\pm1$ gives $\Phi=-\sigma Z(XQY)Z=-\sigma Z(X^2Q)Z=\sigma Z^3=I$. Also
+$\Phi(P_{2F_k})=M_{k-2}M_{k+1}=QX^{-1}XQ=-I$ always. With Lemma~\ref{lem:criterion} this gives:
+
+\begin{corollary}\label{cor:table}
+Let $k\ge5$ and $x_k(\lambda)=0$.
+\begin{enumerate}
+\item If $x_{k-3}(\lambda)=1$, then $\lambda$ is a double eigenvalue of the rings of lengths $4F_k$, $3L_k$,
+$3L_k+4F_k$, $6L_k+8F_k$, and $F_{k+2}+F_{k-5}$ if $k\ge7$; and $\Phi(P_n)=-I$ for $n=2F_k$, $3L_k+2F_k$,
+and $F_k+6F_{k-1}$ if $k\ge7$.
+\item If $x_{k-3}(\lambda)=-1$, then $\lambda$ is a double eigenvalue of the rings of lengths $4F_k$,
+$3L_k+2F_k$, $6L_k+8F_k$, and $F_k+6F_{k-1}$ if $k\ge7$; and $\Phi(P_n)=-I$ for $n=2F_k$, $3L_k$,
+$3L_k+4F_k$, and $F_{k+2}+F_{k-5}$ if $k\ge7$.
+\end{enumerate}
+\end{corollary}
+
+Theorem~\ref{thm:intro-family} is part~1 of Corollary~\ref{cor:table}.
+
+\begin{corollary}\label{cor:oeis}
+For $(a,b)=(1,2)$, $\lambda=1$ is a double eigenvalue of the rings of lengths $33=3L_5$,
+$53=3L_5+4F_5$ and $106=6L_5+8F_5$.
+\end{corollary}
+
+\begin{proof}
+At $\lambda=1$ the traces are $x_1=\tfrac32$, $x_2=1$, $x_3=-\tfrac12$, $x_4=-2$, $x_5=0$. Apply
+Corollary~\ref{cor:table}(1) with $k=5$.
+\end{proof}
+
+In words: the rings of lengths $33$, $53$ and $106$ are degenerate because at $\lambda=1$ the block
+$S_5=ABAAB$ has a transfer matrix of order $4$ and the single edge $S_2=A$ has a transfer matrix of
+order $6$. For $k=5$ the lists in Corollary~\ref{cor:table}(1) are $\{20,33,53,106\}$ and, for $-I$, $\{10,43\}$.
+By Theorem~\ref{thm:rational} the first list is the complete list of $n$ with $\Phi(P_n)(1)=I$, and the second
+contains every $n\le2000$ with $\Phi(P_n)(1)=-I$ (computation recorded after Table~\ref{tab:ab}). We have checked the identities of Theorem~\ref{thm:family} numerically (script \texttt{thmS.py}), to $60$ digits,
+at random complex points of $x_k=0$ for $5\le k\le 11$.
+
+\section{Other conductances and a symmetry}\label{sec:other}
 
 Put $R(t)=\begin{psmallmatrix}1-t&-t\\1&1\end{psmallmatrix}$. For $\lambda\ne0$ one checks
 $\operatorname{diag}(1,1/\lambda)\,T_w(\lambda)\,\operatorname{diag}(1,\lambda)=R(\lambda/w)$. Hence:
@@ -549,13 +671,130 @@ $(8,7)$ & $28$ & $(-2,-\tfrac32,1)$ & $54,\ 86,\ 172$\\
 
 The $(7,6)$ row is the sign flip of the $(1,2)$ row (Proposition~\ref{prop:sign}), which exchanges
 $\Phi=I$ and $\Phi=-I$ at odd lengths; at $\lambda=1$ the $(1,2)$-ring has $\Phi(P_n)=-I$ for $n\le 2000$ only at
-$n=10,43$. Numerically, the exceptional lengths of the $(8,7)$ row are the images of those of the
-$(1,2)$ row under $n\mapsto n+\#_A(P_n)$, the length map of the substitution
-$A\mapsto AB$, $B\mapsto A$ ($33\mapsto54$, $53\mapsto86$, $106\mapsto172$).
-At $\lambda=28$ the pair $(\Phi(AB),\Phi(A))$ has the traces of the $(1,2)$ pair at $\lambda=1$
-with the second generator negated, so the matrices agree up to the sign $(-1)^{\#_B(P_n)}$, which is
-$+1$ for $n=33,53,106$; we have not proved that the $(8,7)$ list is complete. All three
-points have $\mathcal I=1/4$. Ratios such as $1{:}3$, $2{:}3$ and $1{:}4$ produce no exceptions at all.
+$n=10,43$. All three points have $\mathcal I=1/4$, and ratios such as $1{:}3$, $2{:}3$ and $1{:}4$ produce no
+exceptions at all. Section~\ref{sec:mechanism} explains the whole table.
+
+\begin{proposition}\label{prop:ratios}
+Let $\varepsilon=\pm1$, and consider points $(u,v)$ with $u,v\neq0$.
+\begin{enumerate}
+\item The equations $x_5=0$, $x_2=\varepsilon$ have exactly the solutions $(u,v)=(1,\tfrac12)$ for $\varepsilon=1$
+and $(u,v)=(3,\tfrac72)$ for $\varepsilon=-1$; these are the ratios $b/a=u/v=2$ and $6/7$.
+\item The equations $x_6=0$, $x_3=\varepsilon$ have exactly one solution, $(u,v)=(\tfrac72,4)$, with
+$\varepsilon=1$; this is the ratio $b/a=7/8$.
+\end{enumerate}
+Consequently, by Corollary~\ref{cor:table}, the double eigenvalues of Table~\ref{tab:ab} are exactly the
+cases $k=5$, $\varepsilon=1$ (giving $33,53,106$), $k=5$, $\varepsilon=-1$ (giving $43=3L_5+2F_5$ and $106$) and
+$k=6$, $\varepsilon=1$ (giving $54=3L_6$, $86=3L_6+4F_6$ and $172=6L_6+8F_6$).
+\end{proposition}
+
+\begin{proof}
+Recall $x_0=2$, $x_1=2-v$, $x_2=2-u$ (in the variables of Proposition~\ref{prop:uv}) and
+$x_{j+1}=x_jx_{j-1}-x_{j-2}$.
+(1) $x_2=\varepsilon$ means $u=2-\varepsilon$. Then $x_3=\varepsilon x_1-2$, $x_4=x_3x_2-x_1=-2\varepsilon$ and
+$x_5=x_4x_3-x_2=3\varepsilon-2x_1$. So $x_5=0$ if and only if $x_1=3\varepsilon/2$, that is $v=2-3\varepsilon/2$.
+(2) $x_3=\varepsilon$ means $x_1x_2=2+\varepsilon$. Then $x_4=\varepsilon x_2-x_1$, $x_5=x_4x_3-x_2=-\varepsilon x_1$ and
+$x_6=x_5x_4-x_3=\varepsilon x_1^2-2-2\varepsilon$. For $\varepsilon=1$ this gives $x_1=\pm2$; $x_1=2$ means $v=0$, and
+$x_1=-2$ gives $v=4$, $x_2=-\tfrac32$, $u=\tfrac72$. For $\varepsilon=-1$ it gives $x_1=0$, which contradicts
+$x_1x_2=1$.
+\end{proof}
+
+For $k\ge7$ the same family has more points, but they are irrational. Solving $x_k=0$, $x_{k-3}=\varepsilon$
+exactly (resultants, then roots to $110$ digits; script \texttt{fam.py}) we find $2F_{k-4}$ points for each sign when $7\le k\le10$,
+each set forming one Galois orbit, and real points with $u,v>0$ every time (Table~\ref{tab:irr}). For example,
+for $k=7$, $\varepsilon=1$ the ratio $r=b/a$ is a root of $9r^4-22r^3+21r^2-8r+1$, and the rings of lengths
+$35,52,87,139,278$ with $r\approx0.4279847$ have the double eigenvalue $\lambda\approx1.6634677\,a$. This is why
+the search over small integers $a,b$ only finds the ratios $2$, $6/7$ and $7/8$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccl}
+\toprule
+$k$ & $\varepsilon=1$: ratios $b/a$ & $\varepsilon=-1$: ratios $b/a$ & lengths for $\varepsilon=1$\\
+\midrule
+7 & $0.2537818,\ 0.4279847$ & $20.630908,\ 1.0465507$ & $35,52,87,139,278$\\
+8 & $1.3229279$ & $0.1892436,\ 0.9242043$ & $57,84,141,225,450$\\
+9 & $1.0692925$ & $0.6865004$ & $92,136,228,364,728$\\
+10 & $1.4162074$ & $0.9317227$ & $149,220,369,589,1178$\\
+\bottomrule
+\end{tabular}
+\caption{Real positive points with $x_k=0$, $x_{k-3}=\varepsilon$ (computation). By Corollary~\ref{cor:table}
+each gives a degenerate ring for every listed length; for $\varepsilon=-1$ the lengths are $4F_k$, $3L_k+2F_k$,
+$6L_k+8F_k$ and $F_k+6F_{k-1}$.}
+\label{tab:irr}
+\end{table}
+
+A second source of exceptions comes from a homomorphism out of the modular group.
+
+\begin{theorem}\label{thm:sl2z}
+Let $k\ge6$, $\eta=\pm1$, and suppose $x_k(\lambda)=0$ and $x_{k-1}(\lambda)=\eta$. Then $\lambda$ is a double
+eigenvalue of the rings of lengths
+\[
+4F_k,\ 4F_{k+4},\ 6F_{k+2},\ 6F_{k+2}+4F_k,\ 12F_{k+2},\ 12F_{k+2}+4F_k,\ 4F_{k+4}+6F_{k+2},\ 4F_{k+4}+12F_{k+2},
+\]
+and in addition of the rings of lengths $9F_{k+2}$ and $21F_{k+2}$ if $\eta=1$, or $15F_{k+2}+2F_k$ and
+$21F_{k+2}-2F_k$ if $\eta=-1$.
+\end{theorem}
+
+\begin{proof}
+Put $Q=M_k$ and $X=\eta M_{k-1}$. Then $Q^2=-I$, and since $\tr X=1$, $X^2=X-I$ and $X^3=-I$. Let
+$s=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ and $t=\begin{psmallmatrix}1&-1\\1&0\end{psmallmatrix}$.
+The group $\mathrm{SL}_2(\mathbb Z)$ is generated by $s,t$ with defining relations $s^4=I$, $s^2=t^3$
+(it is the amalgamated product $\mathbb Z/4*_{\mathbb Z/2}\mathbb Z/6$), so $s\mapsto Q$, $t\mapsto X$ defines a
+homomorphism $h$ with $h(-I)=-I$. Define $m_k=s$, $m_{k-1}=\eta t$, $m_{j-2}=m_jm_{j-1}^{-1}$ and
+$m_{j+1}=m_{j-1}m_j$; then $h(m_j)=M_j$ for every $j\ge1$, because the $M_j$ obey the same recursion.
+Each length $n$ in the list has a Zeckendorf representation $F_{k+i_1}+\dots+F_{k+i_r}$ whose offsets
+$i_1>\dots>i_r\ge-4$ do not depend on $k$ (Table~\ref{tab:offsets}), so it suffices to check that the
+integer matrix $m_{k+i_r}\cdots m_{k+i_1}$ equals $I$, a finite computation independent of $k$. It does for all
+twelve words.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ll@{\qquad}ll}
+\toprule
+length & offsets & length & offsets\\
+\midrule
+$4F_k$ & $2,0,-2$ & $4F_{k+4}+6F_{k+2}$ & $7,5,2,-2$\\
+$4F_{k+4}$ & $6,4,2$ & $4F_{k+4}+12F_{k+2}$ & $8,5,-1,-4$\\
+$6F_{k+2}$ & $5,3,-2$ & $9F_{k+2}$ & $6,3,0,-2$\\
+$6F_{k+2}+4F_k$ & $6,1,-4$ & $21F_{k+2}$ & $8,4,0,-4$\\
+$12F_{k+2}$ & $7,1,-1,-4$ & $15F_{k+2}+2F_k$ & $7,5,0,-4$\\
+$12F_{k+2}+4F_k$ & $7,3,1,-2,-4$ & $21F_{k+2}-2F_k$ & $8,3,1,-4$\\
+\bottomrule
+\end{tabular}
+\caption{Zeckendorf offsets of the lengths in Theorem~\ref{thm:sl2z} (valid for $k\ge6$).}
+\label{tab:offsets}
+\end{table}
+
+For $k=6$ and each sign $\eta$, the ten lengths listed for that sign are the only $n\le100000$ for which the
+corresponding word in $\mathrm{SL}_2(\mathbb Z)$ equals $I$ (script \texttt{sl2z.py}), so the list is probably
+complete. The point $4F_{k+4}$ reflects the fact that
+$x_{k+4}=0$ at such $\lambda$ as well. Real rings of this kind exist (script \texttt{pts.py}): for $k=6$, $\eta=-1$ there is a real
+point $(u,v)\approx(4.0477772,\,3.8291973)$, with $b/a\approx1.0570824$ a root of
+$46r^5-125r^4+132r^3-85r^2+60r-29$. At this ratio the single eigenvalue $\lambda\approx4.0477772\,a$ is double
+for the ten lengths
+\[
+32,\ 126,\ 158,\ 220,\ 252,\ 284,\ 331,\ 346,\ 425,\ 472,
+\]
+of which only $32=4F_6$ and $220=4F_{10}$ have the form $4F_k$. So one conductance ratio can have at least
+eight degenerate ring lengths that are not of the form $4F_k$, all sharing one eigenvalue.
+
+For $(a,b)=(1,2)$ and $\lambda=2$ one has $x_2=0$ and $x_1=1$, which is the situation of
+Theorem~\ref{thm:sl2z} with $k=2$. The proof applies to the words whose indices $k+i$ are all at least $2$, and
+of the twelve only $4F_{k+4}=32$ qualifies, in agreement with Theorem~\ref{thm:rational}.
+
+\begin{remark}\label{rem:second}
+Not every exception we found is explained by the finite-order mechanism above. One checks by computer
+algebra (script \texttt{second\_family.py}) that if
+$x_{k+1}=x_{k-1}$ and $x_{k-1}x_{k-2}=1$ (with $k\ge5$) then $\Phi(P_{3L_k})=I$. For $k=5$ this happens at a real
+point with $b/a\approx0.7567957$, so the ring of length $33$ is degenerate for at least two ratios, $2$ and
+$0.7567957\ldots$.
+\end{remark}
+
+The computations above suggest that for every $k\ge5$ the family of Corollary~\ref{cor:table} has a real
+point with $u,v>0$, which would give infinitely many conductance ratios, all but three of them irrational,
+with degenerate rings of lengths other than $4F_k$. We have verified this for $k\le10$ but have not proved it
+in general.
 
 \section{Computations and open problems}\label{sec:computation}
 
@@ -576,7 +815,9 @@ $n=4F_k$, where its degree is $F_k$, and at $n=33,53,106$, which are covered by 
 above (script \texttt{scan\_doubles\_modp.py}).
 
 All scripts used in this paper, including the certificate for Theorem~\ref{thm:rational}, are available at
-\url{https://github.com/oniondas/fibonacci-resistor-rings}.
+\url{https://github.com/oniondas/fibonacci-resistor-rings}. The computations of Sections~\ref{sec:mechanism},
+\ref{sec:other} and~\ref{sec:computation} are in its folder \texttt{scripts/v3}; the README there names the script
+for each claim.
 
 By Theorem~\ref{thm:rational}, Conjecture~\ref{conj:full} is equivalent to the following.
 
@@ -592,7 +833,7 @@ Lengths with one Zeckendorf term are settled by Theorem~\ref{thm:fib}. For two t
 we can say more, for every pair of conductances and every $k$.
 
 \begin{theorem}\label{thm:twoterm}
-Let $a\neq b$ and $n=F_k+F_j$ with $j\ge2$ and $2\le k-j\le 6$. Then the $(a,b)$-Fibonacci ring of
+Let $a\neq b$ and $n=F_k+F_j$ with $j\ge2$ and $k-j\in\{2,3,4,5,6,8,10\}$. Then the $(a,b)$-Fibonacci ring of
 length $n$ has simple spectrum.
 \end{theorem}
 
@@ -600,7 +841,7 @@ length $n$ has simple spectrum.
 By Lemma~\ref{lem:zeck}, $\Phi(P_n)=M_jM_k$. Put $X=M_j$, $Y=M_{j+1}$ and $g=k-j$. Then
 $M_{j+i}=W_i$, where $W_0=X$, $W_1=Y$ and $W_{i+1}=W_{i-1}W_i$, so a double eigenvalue $\lambda$ gives
 $XW_g(X,Y)=I$. Since $0$ is a simple eigenvalue, $\lambda\neq0$, and by Lemma~\ref{lem:nonzero}
-$\tr[X,Y]-2=\mathcal I\neq0$. It therefore suffices to show that no pair $X,Y\in\SL(\C)$ with
+$\tr[X,Y]-2=\mathcal I\neq0$. For $g\le6$ we show that no pair $X,Y\in\SL(\C)$ with
 $\tr[X,Y]\ne2$ satisfies $XW_g(X,Y)=I$.
 
 For $g=2$ the relation is $X^2Y=I$, so $Y=X^{-2}$ commutes with $X$ and $\tr[X,Y]=2$. For $g=3$ it is
@@ -616,14 +857,122 @@ X=\begin{pmatrix}x&-1\\1&0\end{pmatrix},\qquad Y=\begin{pmatrix}0&t\\-1/t&y\end{
 in this basis, with $x=\tr X$ and $y=\tr Y$. The entries of $XW_g-I$, cleared of powers of $t$, together with
 $u\,t\,(\tr[X,Y]-2)-1$, are polynomials in $x,y,t,u$. For $g=4,5,6$ their reduced Gr\"obner basis over
 $\Q$ is $\{1\}$ (supplementary script \texttt{two\_term\_groebner.py}), so they have no common complex zero.
+
+For $g=8,10$ complex solutions exist, and we use that $\lambda$ is real. Then all traces are real and
+$\mathcal I=\lambda^2(a-b)^2/(a^2b^2)>0$ by \eqref{eq:fricke}. As $\tr[X,Y]\ne2$, the matrices $I,X,Y,XY$ form a
+basis, and the identity $YXY=\tr(XY)\,Y-X^{-1}$ gives $W_{i+1}=x_{j+i}W_{i-1}+W_{i-2}-x_{j+i-2}I$. Writing
+$W_i=\alpha_iI+\beta_iX+\gamma_iY+\delta_iXY$, with coefficients that are polynomials in
+$(x,y,z)=(\tr X,\tr Y,\tr XY)$, the relation $XW_g=I$ becomes $\gamma_g=\delta_g=0$, $\beta_g=-1$, $\alpha_g=x$,
+since $X^{-1}=xI-X$. We saturate this ideal by $\mathcal I=x^2+y^2+z^2-xyz-4$, adjoin $\mathcal I-s$ and
+eliminate $x,y,z$. This gives $s^3+12s^2+46s+52$ for $g=8$ and
+$2s^6+39s^5+306s^4+1220s^3+2552s^2+2560s+928$ for $g=10$ (script \texttt{twoterm\_certificate.py}, using
+\textsc{Singular} \cite{Singular}). Both polynomials have positive coefficients, so every solution has
+$\mathcal I<0$, which is impossible.
 \end{proof}
 
-For $g=7$ the same system does have solutions with $\tr[X,Y]\ne2$, so beyond this point any argument
-has to use the particular traces $(x_j,x_{j+1},x_{j+2})(\lambda)$ of the Fibonacci orbit. All known exceptional
-lengths have at least three Zeckendorf terms: $4F_k=F_{k+2}+F_k+F_{k-2}$, $33=21+8+3+1$,
-$53=34+13+5+1$ and $106=89+13+3+1$. For general two-term $n=F_k+F_j$, the condition
-$\Phi(P_n)=I$ can be rewritten as the vanishing at index $k$ of a solution of the linear recurrence
-$u_{i+1}=x_iu_{i-1}+u_{i-2}$ with $u_j=0$; we have not been able to rule this out in general.
+For $g=7$ and $g=9$ the system has whole curves of real solutions with $\mathcal I>0$: for $g=7$ the curve
+$z=1$, $x^2-xy=1$, on which $(XY)^3=-I$, and for $g=9$ a curve with $z^2=2$, on which $(XY)^4=-I$. These curves
+are met by actual Fibonacci rings, so Theorem~\ref{thm:twoterm} cannot be extended to $g=7$ or $g=9$ for
+general conductances.
+
+\begin{proposition}\label{prop:gap79}
+\begin{enumerate}
+\item (Gap $7$.) Let $j\ge2$. If $x_{j+2}(\lambda)=1$ and $x_{j+5}(\lambda)=0$, then $\lambda$ is a double
+eigenvalue of the ring of length $F_{j+7}+F_j$. In particular, the ring of length $35=F_9+F_2$ is degenerate
+when $b/a$ is either real root, $\approx0.2537818$ or $\approx0.4279847$, of $9r^4-22r^3+21r^2-8r+1$.
+\item (Gap $9$.) Let $a=1$, $b=\tfrac32+\tfrac1{\sqrt2}$ and $\lambda=2-\tfrac1{\sqrt2}$. Then $\Phi(P_{146})(\lambda)=I$
+exactly, so the ring of length $146=F_{12}+F_3$ has the double eigenvalue $\lambda$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) is Theorem~\ref{thm:family}(c) with $k=j+5$; the two real ratios are the real positive points of
+Table~\ref{tab:irr} for $k=7$, $\varepsilon=1$. (2) is an exact computation of a product of $146$ matrices over
+$\Q(\sqrt2)$ (script \texttt{exact146.py}).
+\end{proof}
+
+A Gr\"obner basis computation (script \texttt{gap.sing}, saturating by the Fricke invariant) shows that the
+conditions in part (1) describe the gap-$7$ solution set exactly: if $a\ne b$ and $\lambda\ne0$, then for
+$n=F_{j+7}+F_j$, $\Phi(P_n)(\lambda)=I$ holds if and only if $x_{j+2}(\lambda)=1$ and $x_{j+5}(\lambda)=0$.
+Gap $9$ also fails at $n=90=F_{11}+F_2$ (script \texttt{g9.py}), for $b/a\approx0.7091945$ and $\approx1.2918677$.
+
+For $(a,b)=(1,2)$, on the other hand, gaps $7$ and $9$ seem to give nothing. The gap-$7$ question becomes:
+is there $\lambda$ with $x_m(\lambda)=1$ and $x_{m+3}(\lambda)=0$ for some $m\ge4$? For $m\le28$ the
+greatest common divisor of these two polynomials, computed modulo the primes $2^{31}-1$ and $2^{61}-1$, is
+trivial (script \texttt{scan.py}), and this is a proof for those $m$ by the leading-coefficient argument above.
+So gap $7$ gives no degenerate $(1,2)$-ring for $j\le26$, that is, up to $n=F_{33}+F_{26}=3{,}645{,}971$.
+For gap $9$ we have not written down the exact conditions in a form we can certify here; a similar modular
+computation with two polynomials that vanish on the gap-$9$ solutions finds no common root for $j\le26$
+(up to $n=F_{35}+F_{26}=9{,}348{,}858$), which suggests that gap $9$ gives nothing either.
+
+\subsection*{The ratio \texorpdfstring{$2$}{2}}
+
+Sections~\ref{sec:mechanism} and~\ref{sec:other} suggest the following picture. The relation $\Phi(P_n)(u,v)=I$
+is three equations in two unknowns, so generically it has no solution; solutions occur where the equations
+become dependent, as on the curves $x_k=0$ (giving $4F_k$) and their intersections with a second condition
+of the type $x_j=\pm1$ (giving the sporadic exceptions). For conductances $(1,2)$ the admissible points are
+$(u,v)=(\lambda,\lambda/2)$, so each such family contributes an exception only if two explicit polynomials in
+$\lambda$ have a common root. We checked these coincidences, again by gcd computations modulo two $61$-bit primes (scripts
+\texttt{tors2.py}, \texttt{tors3.py}, \texttt{rev2.py}):
+\begin{itemize}
+\item $x_k=c$ and $x_j=d$ with $c,d\in\{0,1,-1\}$ and $j<k\le24$: the only common roots are $\lambda=1$ and $\lambda=2$;
+\item $x_k\in\{0,\pm1\}$ together with $x_j^2\in\{2,3\}$ or $x_j^2\mp x_j-1=0$, for $j,k\le20$: only
+$\lambda=3\pm\sqrt5$, where $x_3=0$, which is too early in the orbit to produce a degenerate ring;
+\item the family of Remark~\ref{rem:second}, $x_{k+1}=x_{k-1}$, $x_{k-1}x_{k-2}=1$, for $3\le k\le23$: none.
+\end{itemize}
+So, among all the mechanisms we know and within the ranges checked, only $\lambda=1$ produces exceptions at
+the ratio $2$, and for $\lambda=1$
+Theorem~\ref{thm:rational} says the list $33,53,106$ is complete. This supports Conjecture~\ref{conj:full}
+but does not prove it: a proof would need to show that every degenerate ring comes from one of finitely many
+describable families, and that none of these families meets the line $v=u/2$ for large $k$. A partial result
+in the second direction is the following.
+
+\begin{lemma}\label{lem:2adic}
+Let $(a,b)=(1,2)$, let $\lambda$ be an algebraic integer, and let $\mathfrak p$ be a prime above $2$ in
+$\Q(\lambda)$ at which $\lambda/2$ is integral. Then $x_j\equiv0\pmod{\mathfrak p}$ for every $j\not\equiv1\pmod3$,
+and $x_{3m+1}\equiv\pm x_1\pmod{\mathfrak p}$. Consequently $x_k(\lambda)=0$ and $x_{k-3}(\lambda)=\pm1$ cannot both
+hold.
+\end{lemma}
+
+\begin{proof}
+Here $x_1=2-\lambda/2$ is integral at $\mathfrak p$, $x_0=2\equiv0$, $x_2=2-\lambda\equiv0$ and
+$x_3=x_1x_2-2\equiv0$. If $x_{3m-1}\equiv x_{3m}\equiv0$ then the trace map gives $x_{3m+1}\equiv-x_{3m-2}$,
+$x_{3m+2}\equiv-x_{3m-1}\equiv0$ and $x_{3m+3}\equiv-x_{3m}\equiv0$, which proves the first two claims by induction.
+If $x_{k-3}=\pm1$ then $k-3\equiv1\pmod 3$ (the other traces are $\equiv0$), so $k\equiv1\pmod3$ and
+$x_k\equiv\pm x_{k-3}=\pm1\not\equiv0$.
+\end{proof}
+
+The remaining case, where $\lambda/2$ is not integral at any prime above $2$, is open, and $2$-adic valuations
+alone do not seem to settle it.
+
+All known exceptional lengths for $(a,b)=(1,2)$ have at least three Zeckendorf terms: $4F_k=F_{k+2}+F_k+F_{k-2}$,
+$33=21+8+3+1$, $53=34+13+5+1$ and $106=89+13+3+1$.
+
+Finally, with both conductances free, exact resultant computations (with every candidate point verified to
+$120$ digits; script \texttt{e3b.py}) show that the only lengths $4\le n\le54$, $n\ne4F_k$, for which $\Phi(P_n)(u,v)=I$ has any solution
+with $u,v\ne0$ and $u\ne v$, real or complex, are $33,35,38,43,48,53,54$ (Table~\ref{tab:free}). For
+$3\le n\le920$ and $n\ne4F_k$, the entries of $\Phi(P_n)-I$ have no common factor in $\mathbb Z[u,v]$ (script \texttt{gcurve.py}), so each such
+ring has simple spectrum for all but finitely many ratios $b/a$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{clll}
+\toprule
+$n$ & points $(u,v)$ & real ratios $b/a$ & explanation\\
+\midrule
+33 & $(1,\tfrac12)$, $5$ conjugate points & $2$;\ $0.7567957$ & Cor.~\ref{cor:oeis}; Remark~\ref{rem:second}\\
+35 & $4$ conjugate points & $0.2537818$;\ $0.4279847$ & Prop.~\ref{prop:gap79}(1)\\
+38 & $2$ conjugate points & $3.1547005$;\ $0.8452995$ & $x_3=0$ and $x_8=0$\\
+43 & $(3,\tfrac72)$ & $6/7$ & Cor.~\ref{cor:table}(2), $k=5$\\
+48 & $(2\pm i,\,2\mp i)$ & none & $x_4=0$, $x_3=-1$\\
+53 & $(1,\tfrac12)$ & $2$ & Cor.~\ref{cor:oeis}\\
+54 & $(\tfrac72,4)$, $8$ complex points & $7/8$ & Cor.~\ref{cor:table}(1), $k=6$; Rem.~\ref{rem:second}\\
+\bottomrule
+\end{tabular}
+\caption{All degenerate rings of length $n\le54$, $n\ne4F_k$, for arbitrary complex $u,v$ (computation).}
+\label{tab:free}
+\end{table}
 
 \section{Acknowledgments}
 
@@ -647,6 +996,11 @@ in J. Kellendonk, D. Lenz, and J. Savinien, eds.,
 D. Damanik and A. Gorodetski,
 Spectral and quantum dynamical properties of the weakly coupled Fibonacci Hamiltonian,
 \emph{Comm. Math. Phys.} \textbf{305} (2011), 221--277.
+
+\bibitem{Singular}
+W. Decker, G.-M. Greuel, G. Pfister, and H. Sch\"onemann,
+\textsc{Singular} --- A computer algebra system for polynomial computations,
+\url{https://www.singular.uni-kl.de}.
 
 \bibitem{Goldman}
 W. M. Goldman,

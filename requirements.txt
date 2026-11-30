@@ -3,3 +3,4 @@ mpmath
 python-flint
 numpy
 matplotlib
+scipy

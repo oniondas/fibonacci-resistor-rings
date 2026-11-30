@@ -15,8 +15,14 @@ Fibonacci word ABAABABAAB… A401899 counts the distinct eigenvalues of its Lapl
 - **Theorem 1.3.** Rings of Fibonacci length F(k) have simple spectrum.
 - **Theorem 1.4.** For (1, 2): λ = 1 is a double eigenvalue only for n = 20, 33, 53, 106; λ = 2 only for
   n = 32; no other rational λ is ever a double eigenvalue.
-- **Theorem 7.2.** For any a ≠ b, rings of length F(k) + F(j) with 2 ≤ k − j ≤ 6 have simple spectrum.
-- **Conjecture 1.5** (verified exactly for n ≤ 6000, and by a rigorous mod-p computation for n ≤ 50000): a(n) = n except a(4F(k)) = 3F(k) and
+- **Theorem 8.2.** For any a ≠ b, rings of length F(k) + F(j) with k − j ∈ {2, ..., 6, 8, 10} have simple spectrum.
+- **Section 6 (new in v3).** Why 33, 53 and 106 are exceptional: on the curve tr Φ(S_k) = 0, tr Φ(S_{k-3}) = 1
+  the rings of lengths 3L(k), 3L(k) + 4F(k) and 6L(k) + 8F(k) are always degenerate; k = 5, λ = 1 gives 33, 53, 106.
+- **Section 7 (new in v3).** The same identities explain the ratios 6/7 and 7/8, give irrational ratios with
+  exceptions, and an SL2(Z) family where one ratio has eight degenerate lengths not of the form 4F(k).
+- **Section 8 (new in v3).** Exact counterexamples showing gaps 7 and 9 fail for general conductances
+  (n = 35, n = 146), and checks for the ratio 2.
+- **Conjecture 1.6** (verified exactly for n ≤ 6000, and by a rigorous mod-p computation for n ≤ 50000): a(n) = n except a(4F(k)) = 3F(k) and
   a(33) = 32, a(53) = 52, a(106) = 105.
 
 ## Contents
@@ -28,10 +34,12 @@ Fibonacci word ABAABABAAB… A401899 counts the distinct eigenvalues of its Lapl
 | `scripts/escape_check.py` | The finite checks in the proof of Theorem 1.4 (Table 2), plus all n < F_K (exact arithmetic) |
 | `scripts/scan_doubles.py N` | Exact scan of all ring lengths n ≤ N (python-flint); `data/scan_n_le_6000.txt` is the output for N = 6000 |
 | `scripts/scan_doubles_modp.py N [p]` | Rigorous parallel scan mod a prime (default 2^31 − 1); a trivial mod-p gcd proves simple spectrum. `data/scan_modp_n_le_50000.txt` is the output for N = 50000 (40 min on 16 cores) |
-| `scripts/two_term_groebner.py` | Gröbner-basis certificate for Theorem 7.2 (gaps 4–6; gaps 2–3 are proved by hand) |
+| `scripts/two_term_groebner.py` | Gröbner-basis certificate for Theorem 8.2 (gaps 4–6; gaps 2–3 are proved by hand) |
 | `scripts/doubles_other_conductances.py N a b` | The same scan for other conductances (Table 1) |
 | `scripts/exceptional_points.py` | Lengths with Φ = ±I at the three exceptional points of Table 1 |
 | `scripts/make_figures.py` | Regenerates the figures |
+| `scripts/twoterm_certificate.py` | Singular certificate for gaps 8 and 10 in the two-term theorem |
+| `scripts/v3/` | Scripts for the new results of version 3 (Sections 6-8); see `scripts/v3/README.md` |
 
 ## Running
 
