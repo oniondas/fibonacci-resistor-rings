@@ -59,26 +59,23 @@ India\\
 \begin{abstract}
 Place $n$ nodes on a ring and join consecutive nodes by conductances $a$ or $b$,
 following the Fibonacci word. Sequence \seqnum{A401899} of the OEIS counts the distinct
-eigenvalues of the resulting Laplacian (nodal admittance) matrix for $(a,b)=(1,2)$, and
-conjectures that a ring of length $4F_k$ has exactly $3F_k$ distinct eigenvalues for $k\ge 4$.
-We prove this conjecture for every pair of conductances $a\neq b$, and we identify the
-$F_k$ double eigenvalues as the roots of the trace of a transfer matrix. The proof uses only
-$2\times 2$ voltage--current transfer matrices, the Cayley--Hamilton theorem, and the Fricke
-invariant of the Fibonacci trace map. We also prove that rings of Fibonacci length have simple
-spectrum, and, for $(a,b)=(1,2)$, we determine every rational double eigenvalue for all ring lengths. This shows
-that the sporadic exceptions $n=33,53,106$ listed in the OEIS entry all come from the eigenvalue
-$\lambda=1$, and that $\lambda=1$ produces no others. We explain these three exceptions by explicit
-matrix identities: at $\lambda=1$ the transfer matrix of the Fibonacci block of length $5$ has order $4$ and that
-of a single $a$-edge has order $6$. In general, whenever $\tr\Phi(S_k)=0$ and $\tr\Phi(S_{k-3})=1$
-(transfer matrices of orders $4$ and $6$), the rings of lengths $3L_k$,
-$3L_k+4F_k$ and $6L_k+8F_k$ are degenerate ($L_k$ the Lucas numbers). The same identities give
-degenerate rings of lengths other than $4F_k$ for the conductance ratios $6/7$ and $7/8$, for irrational
-algebraic ratios, and, at one ratio, for eight such lengths at once.
-No ring of length $F_k+F_j$ with
-$k-j\in\{2,\dots,6,8,10\}$ has a repeated eigenvalue, and exact counterexamples show that the
-gaps $k-j=7$ and $9$ cannot be added for general conductances. Exact computation up to $n=6000$, extended by a rigorous
-modular computation to $n=50000$, supports a complete description of the sequence for $(a,b)=(1,2)$,
-which we state as a conjecture.
+eigenvalues of the resulting weighted cycle Laplacian for $(a,b)=(1,2)$, and conjectures that a
+ring of length $4F_k$ has exactly $3F_k$ distinct eigenvalues for $k\ge 4$. Repeating the ring
+periodically turns each double eigenvalue into a closed spectral gap of a periodic Jacobi operator,
+the setting of recent work on how many gaps of a periodic one-dimensional operator can close.
+We prove that for every pair of conductances $a\neq b$ the Fibonacci chain of period $4F_k$ has
+exactly $F_k$ closed gaps, all of periodic type, so the first part of the OEIS conjecture holds.
+The closed gaps sit exactly at the Bloch eigenvalues of quasi-momentum $1/4$ of the period-$F_k$
+approximant. So the prefix of length $4F_k$, although it is not a fourth power, behaves like the fourth power of
+the prefix of length $F_k$ at quasi-momentum $1/4$, and has no other closed gaps. The proof uses only $2\times2$
+transfer matrices, the Cayley--Hamilton theorem and the Fricke invariant of the Fibonacci trace
+map. We also prove that rings of Fibonacci length have simple spectrum and, for $(a,b)=(1,2)$,
+determine every rational double eigenvalue for all ring lengths: the sporadic exceptions
+$n=33,53,106$ in the OEIS entry all come from $\lambda=1$, and are explained by transfer matrices
+of finite order. Further results for other conductance ratios and for lengths with two Zeckendorf
+terms are collected in an appendix. Exact computations up to $n=6000$, and rigorous modular ones up to
+$n=50000$, support a complete
+conjectural description of the sequence for $(a,b)=(1,2)$.
 \end{abstract}
 
 \section{Introduction}
@@ -118,14 +115,53 @@ $a(4F_k) = 3F_k$ for $k\ge 4$, where $F_k$ are the Fibonacci numbers. Otherwise 
 except for a sparse set of $n$ $(33,53,106,\dots)$ with $a(n)=n-1$.
 \end{conjecture}
 
-Our main result proves the first part, for all conductances.
+Our main result proves the first part, for all conductances, and locates the degeneracies.
 
 \begin{theorem}\label{thm:main}
-Let $a\ne b$ be positive and $k\ge 4$. The $(a,b)$-Fibonacci ring of length $4F_k$ has exactly
-$F_k$ double eigenvalues, and all its other eigenvalues are simple. In particular it has exactly
-$3F_k$ distinct eigenvalues, and $a(4F_k)=3F_k$ for $k\ge 4$. The double eigenvalues are the
-$F_k$ roots of the polynomial $\tr \Phi(S_k)(\lambda)$ defined in Section~\ref{sec:tools}.
+Let $a\ne b$ be positive, $k\ge 4$ and $n=4F_k$.
+\begin{enumerate}
+\item The $(a,b)$-Fibonacci ring of length $n$ has exactly $F_k$ double eigenvalues, and all its other
+eigenvalues are simple. In particular it has exactly $3F_k$ distinct eigenvalues; for $(a,b)=(1,2)$ this is
+$a(4F_k)=3F_k$.
+\item The double eigenvalues are the $F_k$ roots of the polynomial $\tr \Phi(S_k)(\lambda)$ defined in
+Section~\ref{sec:tools}. Equivalently, they are the eigenvalues of the ring of length $F_k$ twisted by
+quasi-momentum $1/4$, that is, with boundary condition $p_{j+F_k}=i\,p_j$.
+\item The infinite $n$-periodic Fibonacci chain (Section~\ref{sec:gaps}) has exactly $F_k$ closed
+spectral gaps, all of periodic type: the antiperiodic ring of length $n$ has simple spectrum.
+\end{enumerate}
 \end{theorem}
+
+\paragraph{Closed gaps.} Repeating the weights of the ring periodically gives a weighted Laplacian
+on the infinite path, an $n$-periodic Jacobi operator. Its spectrum is a union of $n$ bands, and the
+$n-1$ gaps between consecutive bands may be open or closed. By Floquet theory a gap closes exactly where
+the monodromy matrix equals $\pm I$, and the sign $+$ means that the closing point is a double
+eigenvalue of the ring itself (Lemma~\ref{lem:gaps}). So $n-a(n)$ counts the closed gaps of periodic
+type, and Theorem~\ref{thm:main} says that the Fibonacci chain of period $4F_k$ has exactly $F_k=n/4$ of its
+$n-1$ gaps closed.
+
+How many gaps a periodic operator can close is a classical question. Borg's theorem \cite{Borg} and its
+discrete analogue \cite{Hochstadt75,Hochstadt84} say that all gaps close only for constant coefficients,
+and the inverse spectral theory of periodic Jacobi matrices shows that a Jacobi matrix of minimal period
+$p$ can have up to $p-2$ closed gaps (see \cite[Appendix~A]{ACF}). Arroyo, Castro and Fillman \cite{ACF} showed that this bound drops
+in restricted classes: discrete Schr\"odinger operators (constant off-diagonal) of period $4$ or $5$ have at
+most one closed gap and those of period $6$ at most two, with similar results for purely off-diagonal
+operators, and they gave upper and lower bounds for large periods. Weighted cycle Laplacians form another
+natural restricted class, in which the diagonal is determined by the off-diagonal ($v_j=w_{j-1}+w_j$).
+Theorem~\ref{thm:main} gives, inside this class and with only two weight values, an explicit quasiperiodic
+family of period $p=4F_k$ with exactly $p/4$ closed gaps. (The cyclic word has minimal period $4F_k$; we
+checked this by computer for $k\le30$.)
+
+Part~(2) also explains where these closed gaps come from. If a word $u$ of length $m$ is repeated four
+times, the ring $u^4$ automatically has double eigenvalues at the Bloch eigenvalues of $u$ with
+quasi-momentum $1/4$, since quasi-momenta $1/4$ and $3/4$ give complex-conjugate twisted Laplacians with the
+same spectrum. The Fibonacci prefix of length $4F_k$ is $S_kS_{k-1}S_kS_kS_{k-2}$ (Lemma~\ref{lem:word}), and
+it is not a fourth power, because the Fibonacci word contains no fourth powers \cite{MP}. Theorem~\ref{thm:main}
+shows that this near-fourth power keeps exactly the closed gaps of $S_k^4$ at quasi-momentum $1/4$ and has no
+other closed gaps. (The true fourth power $S_k^4$ has more: antiperiodic closed gaps wherever
+$\tr\Phi(S_k)(\lambda)^2=2$, since then $\Phi(S_k)^4=-I$. The proof of part~(3) shows that the near-fourth power
+$S_kS_{k-1}S_kS_kS_{k-2}$ has no closed gap at these points.) We do not know
+the maximal number of closed gaps of a weighted cycle Laplacian of minimal period $p$, or whether two weight
+values suffice to reach it.
 
 We also prove the following results.
 
@@ -158,13 +194,14 @@ and also $F_{k+2}+F_{k-5}$ if $k\ge7$.
 \end{theorem}
 
 For $(a,b)=(1,2)$ and $\lambda=1$ one has $x_5=0$ and $x_2=1$, and $k=5$ gives exactly $20,33,53,106$.
-So the three sporadic lengths are the first member of an infinite family of identities, not accidents.
+So the three sporadic lengths are not accidents: they come from the first member ($k=5$) of an infinite
+family of identities.
 For other conductance ratios these identities do produce degenerate rings of lengths other than $4F_k$
-(Section~\ref{sec:other}); which lengths occur depends on the ratio, and for the ratio $2$ only $33$, $53$
-and $106$ arise.
+(Appendix~\ref{sec:other}); which lengths occur depends on the ratio, and for the ratio $2$ we found
+only $33$, $53$ and $106$ (Appendix~\ref{sec:ratio2}, within the ranges checked there).
 
 Computation (Section~\ref{sec:computation}) shows that for $3\le n\le 50000$ the only
-lengths with a repeated eigenvalue are $4F_k$ and $33,53,106$. The computation is exact over $\Q$ for
+lengths of $(1,2)$-rings with a repeated eigenvalue are $4F_k$ and $33,53,106$. The computation is exact over $\Q$ for
 $n\le 6000$ and modular, but still rigorous, beyond that. Theorem~\ref{thm:twoterm} rules out every
 length $F_k+F_j$ with $k-j\in\{2,\dots,6,8,10\}$, for all $k$. We therefore conjecture that the ``sparse set'' is
 finite:
@@ -187,10 +224,17 @@ $3\le n\le 6000$ with $n-a(n)>0$ (exact computation).}
 \end{figure}
 
 The Fibonacci word, its transfer matrices and the Fibonacci trace map are classical tools in
-the spectral theory of one-dimensional quasicrystals
-\cite{KKT,Suto,DG,DEG}. Most of that work concerns the infinite chain or its periodic approximants
-(rings of length $F_k$). The point here is an exact, elementary count of degenerate modes on
-rings whose length is \emph{not} a Fibonacci number, where the word around the ring is not periodic.
+the spectral theory of one-dimensional quasicrystals \cite{KKT,Suto,DG,DEG,DGY}; see \cite{DF} for a
+textbook account. Most of that work concerns the infinite chain or its periodic approximants, the
+chains of period $F_k$, whose gaps of periodic type are all open (Theorem~\ref{thm:fib}). The point here is
+an exact, elementary count of closed gaps for chains whose period is \emph{not} a Fibonacci number.
+
+\paragraph{Organization.} Section~\ref{sec:tools} sets up transfer matrices, the closed-gap criterion and
+the trace map. Section~\ref{sec:proof} proves Theorem~\ref{thm:main}, Section~\ref{sec:fiblen} proves
+Theorem~\ref{thm:fib}, Section~\ref{sec:rational} proves Theorem~\ref{thm:rational}, and
+Section~\ref{sec:mechanism} explains the lengths $33$, $53$ and $106$. Section~\ref{sec:computation}
+describes the computations and open problems. Appendix~\ref{sec:other} treats other conductance ratios
+and Appendix~\ref{sec:twoterm} lengths with two Zeckendorf terms.
 
 \section{Tools}\label{sec:tools}
 
@@ -229,10 +273,38 @@ n-\#\{\text{distinct eigenvalues}\} = \#\{\lambda\in\C : \Phi(W)(\lambda)=I\}.
 
 \begin{proof}
 An eigenvector determines $s_0$, and $s_0$ determines the eigenvector by propagation, so
-$x\mapsto s_0$ is an injective linear map from the eigenspace onto the vectors $v$ with
+$p\mapsto s_0$ is a linear bijection from the eigenspace onto the vectors $v$ with
 $\Phi(W)v=v$ (going once round the ring must return the state to itself). Since $L$ is
 real symmetric, the dimension of the eigenspace is the multiplicity. The multiplicities add up
 to $n$ and are at most $2$, which gives the last formula.
+\end{proof}
+
+\subsection{Periodic chains and closed gaps}\label{sec:gaps}
+
+Extend the weight word $W$ of length $n$ periodically to $\mathbb Z$ and let $H$ be the Laplacian of
+the infinite path with these weights, acting on $\ell^2(\mathbb Z)$. This is an $n$-periodic Jacobi
+operator, and the transfer-matrix recursion above holds on all of $\mathbb Z$, with monodromy $\Phi(W)(\lambda)$
+over one period. Floquet theory \cite[Ch.~7]{Teschl} gives the following standard facts. The discriminant
+$\Delta(\lambda)=\tr\Phi(W)(\lambda)$ is a real polynomial of degree $n$, the spectrum of $H$ is
+$\{\lambda\in\mathbb R:|\Delta(\lambda)|\le2\}$, a union of $n$ closed bands, and for $\theta\in[0,1)$ the
+eigenvalues of the ring with boundary condition $p_{j+n}=e^{2\pi i\theta}p_j$ (the Bloch eigenvalues of
+quasi-momentum $\theta$) are the roots of $\Delta(\lambda)=2\cos2\pi\theta$.
+
+\begin{lemma}\label{lem:gaps}
+Two consecutive bands of $H$ touch at $\lambda$ (a \emph{closed gap}) if and only if
+$\Phi(W)(\lambda)=\pm I$. The closed gaps with $\Phi(W)(\lambda)=I$ are exactly the double eigenvalues of the
+ring of length $n$, and those with $\Phi(W)(\lambda)=-I$ are exactly the double eigenvalues of the
+antiperiodic ring ($p_{j+n}=-p_j$).
+\end{lemma}
+
+\begin{proof}
+At a closed gap $\Delta=\pm2$ and $\Delta'=0$, so $\lambda$ is a double root of $\Delta\mp2$; conversely a
+double root of $\Delta\mp2$ lies inside the spectrum and joins two bands. As in
+Lemma~\ref{lem:criterion}, the multiplicity of $\lambda$ as an eigenvalue of the (anti)periodic ring is
+$\dim\ker(\Phi(W)(\lambda)\mp I)$, and the multiplicity of $\lambda$ as a root of $\Delta\mp2$ equals this
+multiplicity because the (anti)periodic Laplacian is Hermitian with characteristic polynomial a constant
+multiple of $\Delta\mp2$ \cite[Ch.~7]{Teschl}. So $\lambda$ is a closed gap of sign $\pm$ if and only if
+$\dim\ker(\Phi(W)(\lambda)\mp I)=2$, that is, $\Phi(W)(\lambda)=\pm I$.
 \end{proof}
 
 \subsection{Fibonacci words and the trace map}
@@ -273,7 +345,7 @@ $2$ and $\mathcal I=0$. For the second, $x_0=2$; $x_1$ and $x_2$ vanish only at 
 which differ; and $x_3(2a)=4a^2/(ab)-4a(a+b)/(ab)+2=-2\neq0$.
 \end{proof}
 
-\section{Proof of Theorem~\ref{thm:main}}
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
 
 \begin{lemma}\label{lem:word}
 For $k\ge 4$ the prefix of length $4F_k$ of $f$ is $W=S_kS_{k-1}S_kS_kS_{k-2}$.
@@ -326,12 +398,22 @@ $x_j=x_{j-1}=0$ force $x_{j-3}=x_{j-4}=0$. Descending, two consecutive zeros occ
 $x_0,x_1,x_2,x_3$, contradicting Lemma~\ref{lem:nonzero}.
 
 Hence $\Phi(W)(\lambda)=I$ exactly at the $F_k$ roots of $t$ (see Figure~\ref{fig:spec} for $k=6$).
+This proves parts (1) and (2); the twisted ring in the second step is the ring of length $F_k$ with
+quasi-momentum $1/4$.
+
+\emph{No antiperiodic double eigenvalues.} By Lemma~\ref{lem:gaps}, part (3) follows once we show that
+$\Phi(W)(\lambda)\ne-I$ for every $\lambda$. Suppose $\Phi(W)=VC^2UC=-I$. As above this gives
+$DC^2D=-I$ with $D=UV$, so $C^2=-D^{-2}$, and Cayley--Hamilton for $C$ and $D^{-1}$ (both of trace $t$)
+gives $tC-I=-(tD^{-1}-I)$, that is, $t(C+D^{-1})=2I$. Hence $t\neq0$, and $C+D^{-1}=\alpha I$ with
+$\alpha=2/t$. Taking traces, $2t=2\alpha$, so $t^2=2$ and $\alpha=t$. Then $D^{-1}=tI-C=C^{-1}$, so
+$UV=D=C=VU$. Thus $U=M_{k-1}$ and $V=M_{k-2}$ commute, and $\lambda=0$ by Lemma~\ref{lem:nonzero}. But at
+$\lambda=0$ every $T_w$ is upper unitriangular, so $\Phi(W)(0)\ne-I$, a contradiction.
 \end{proof}
 
 \begin{remark}
 That $\tr M_k$ has $F_k$ simple real roots is an instance of Floquet theory for periodic Jacobi
-matrices (the roots are the eigenvalues of the period-$F_k$ operator at quasi-momentum $\pi/2$
-per period); see Teschl~\cite[Ch.~7]{Teschl}. We include the short argument to keep the paper
+matrices (the roots are the Bloch eigenvalues of the period-$F_k$ operator at quasi-momentum $1/4$,
+that is, with phase $i$ per period); see Teschl~\cite[Ch.~7]{Teschl}. We include the short argument to keep the paper
 self-contained.
 \end{remark}
 
@@ -349,7 +431,7 @@ eigenvalues (circled) are the roots of $\tr M_6$.}
 \label{fig:spec}
 \end{figure}
 
-\section{Rings of Fibonacci length}
+\section{Rings of Fibonacci length}\label{sec:fiblen}
 
 \begin{proof}[Proof of Theorem~\ref{thm:fib}]
 The weight word of the ring of length $F_k$ is $S_k$. If $M_k=M_{k-2}M_{k-1}=I$, then
@@ -358,10 +440,9 @@ But $0$ is a simple eigenvalue. By Lemma~\ref{lem:criterion} the spectrum is sim
 \end{proof}
 
 \begin{remark}
-In the language of Floquet theory, Theorem~\ref{thm:fib} says that no spectral gap of the period-$F_k$
-approximant closes at quasi-momentum $0$. Gap-opening results of this kind for Fibonacci
-approximants are known in the physics and spectral-theory literature
-\cite{DEG,DG}; the two-line proof above is elementary.
+In the language of Floquet theory, Theorem~\ref{thm:fib} says that no gap of periodic type of the period-$F_k$
+approximant closes. Related gap-opening results for Fibonacci operators appear in
+\cite{DEG,DG,DGY}; the two-line proof above is elementary.
 \end{remark}
 
 \section{Rational double eigenvalues}\label{sec:rational}
@@ -629,6 +710,51 @@ By Theorem~\ref{thm:rational} the first list is the complete list of $n$ with $\
 contains every $n\le2000$ with $\Phi(P_n)(1)=-I$ (computation recorded after Table~\ref{tab:ab}). We have checked the identities of Theorem~\ref{thm:family} numerically (script \texttt{thmS.py}), to $60$ digits,
 at random complex points of $x_k=0$ for $5\le k\le 11$.
 
+\section{Computations and open problems}\label{sec:computation}
+
+For each $3\le n\le 6000$ we computed $\Phi(P_n)(\lambda)$ exactly over $\Q[\lambda]$ and the greatest
+common divisor $g_n$ of the entries of $\Phi(P_n)-I$; by Lemma~\ref{lem:criterion}, $n-a(n)$ is the
+number of distinct roots of $g_n$. The result is exactly the set in Conjecture~\ref{conj:full}: $\deg g_n=F_k$ for
+$n=4F_k$ $(k=4,\dots,16)$, in agreement with Theorem~\ref{thm:main} (so these $g_n$ are squarefree), $g_n=\lambda-1$ for $n=33,53,106$, and $g_n=1$ otherwise. The run took
+six minutes with FLINT. We also checked Theorem~\ref{thm:main} symbolically for $k\le12$.
+
+We extended the search to $n\le 50000$ by working modulo the prime $p=2^{31}-1$. This is rigorous in one
+direction. The polynomial $2^{\#_B(P_n)}(\Phi(P_n)_{11}-1)$ has integer coefficients and leading coefficient $\pm1$,
+because the $\lambda^n$ coefficient of $\Phi(P_n)_{11}$ is $\prod_i(-1/w_i)$. By Gauss's lemma, a primitive
+integer common factor of the entries of $\Phi(P_n)-I$ then has leading coefficient $\pm1$, so it keeps its degree
+modulo $p$. Hence $n-a(n)\le\deg\gcd_{\mathbb F_p}(\Phi_{11}-1,\Phi_{12},\Phi_{21})$, and a trivial
+gcd modulo $p$ proves that the spectrum is simple. (If $\Phi_{12}=\Phi_{21}=0$ and $\Phi_{11}=1$ then
+$\Phi_{22}=1$, as $\det\Phi=1$.) For $3\le n\le 50000$ the gcd modulo $p$ is trivial except at
+$n=4F_k$, where its degree is $F_k$, and at $n=33,53,106$, which are covered by the exact computation
+above (script \texttt{scan\_doubles\_modp.py}).
+
+All scripts used in this paper, including the certificate for Theorem~\ref{thm:rational}, are available at
+\url{https://github.com/oniondas/fibonacci-resistor-rings}. The computations of Section~\ref{sec:mechanism},
+Section~\ref{sec:computation} and the appendices are in its folder \texttt{scripts/v3}; the README there names the script
+for each claim.
+
+By Theorem~\ref{thm:rational}, Conjecture~\ref{conj:full} is equivalent to the following.
+
+\begin{conjecture}
+For $n>50000$ not of the form $4F_k$, $\Phi(P_n)(\lambda)\ne I$ for every irrational algebraic integer
+$\lambda$.
+\end{conjecture}
+
+We do not see how to settle this with the escape lemma alone: its constants depend on $\lambda$, and
+near the genuine double eigenvalues of length $4F_k$ the trace orbit can stay small for a long time.
+
+All known exceptional lengths for $(a,b)=(1,2)$ have at least three Zeckendorf terms: $4F_k=F_{k+2}+F_k+F_{k-2}$,
+$33=21+8+3+1$, $53=34+13+5+1$ and $106=89+13+3+1$.
+
+Appendix~\ref{sec:twoterm} proves that lengths $F_k+F_j$ with $k-j\in\{2,\dots,6,8,10\}$ are never degenerate, and collects further evidence for Conjecture~\ref{conj:full}.
+
+\section{Acknowledgments}
+
+The author used Anthropic's Claude to assist in finding and developing the proofs and in carrying out
+the computations, and takes full responsibility for the content of this paper.
+
+\appendix
+
 \section{Other conductances and a symmetry}\label{sec:other}
 
 Put $R(t)=\begin{psmallmatrix}1-t&-t\\1&1\end{psmallmatrix}$. For $\lambda\ne0$ one checks
@@ -796,38 +922,7 @@ point with $u,v>0$, which would give infinitely many conductance ratios, all but
 with degenerate rings of lengths other than $4F_k$. We have verified this for $k\le10$ but have not proved it
 in general.
 
-\section{Computations and open problems}\label{sec:computation}
-
-For each $3\le n\le 6000$ we computed $\Phi(P_n)(\lambda)$ exactly over $\Q[\lambda]$ and the greatest
-common divisor $g_n$ of the entries of $\Phi(P_n)-I$; by Lemma~\ref{lem:criterion}, $n-a(n)$ is the
-number of distinct roots of $g_n$. The result is exactly the set in Conjecture~\ref{conj:full}: $\deg g_n=F_k$ for
-$n=4F_k$ $(k=4,\dots,16)$, in agreement with Theorem~\ref{thm:main} (so these $g_n$ are squarefree), $g_n=\lambda-1$ for $n=33,53,106$, and $g_n=1$ otherwise. The run took
-six minutes with FLINT. We also checked Theorem~\ref{thm:main} symbolically for $k\le12$.
-
-We extended the search to $n\le 50000$ by working modulo the prime $p=2^{31}-1$. This is rigorous in one
-direction. The polynomial $2^{\#_B(P_n)}(\Phi(P_n)_{11}-1)$ has integer coefficients and leading coefficient $\pm1$,
-because the $\lambda^n$ coefficient of $\Phi(P_n)_{11}$ is $\prod_i(-1/w_i)$. By Gauss's lemma, a primitive
-integer common factor of the entries of $\Phi(P_n)-I$ then has leading coefficient $\pm1$, so it keeps its degree
-modulo $p$. Hence $n-a(n)\le\deg\gcd_{\mathbb F_p}(\Phi_{11}-1,\Phi_{12},\Phi_{21})$, and a trivial
-gcd modulo $p$ proves that the spectrum is simple. (If $\Phi_{12}=\Phi_{21}=0$ and $\Phi_{11}=1$ then
-$\Phi_{22}=1$, as $\det\Phi=1$.) For $3\le n\le 50000$ the gcd modulo $p$ is trivial except at
-$n=4F_k$, where its degree is $F_k$, and at $n=33,53,106$, which are covered by the exact computation
-above (script \texttt{scan\_doubles\_modp.py}).
-
-All scripts used in this paper, including the certificate for Theorem~\ref{thm:rational}, are available at
-\url{https://github.com/oniondas/fibonacci-resistor-rings}. The computations of Sections~\ref{sec:mechanism},
-\ref{sec:other} and~\ref{sec:computation} are in its folder \texttt{scripts/v3}; the README there names the script
-for each claim.
-
-By Theorem~\ref{thm:rational}, Conjecture~\ref{conj:full} is equivalent to the following.
-
-\begin{conjecture}
-For $n>50000$ not of the form $4F_k$, $\Phi(P_n)(\lambda)\ne I$ for every irrational algebraic integer
-$\lambda$.
-\end{conjecture}
-
-We do not see how to settle this with the escape lemma alone: its constants depend on $\lambda$, and
-near the genuine double eigenvalues of length $4F_k$ the trace orbit can stay small for a long time.
+\section{Lengths with two Zeckendorf terms}\label{sec:twoterm}
 
 Lengths with one Zeckendorf term are settled by Theorem~\ref{thm:fib}. For two terms with a small gap
 we can say more, for every pair of conductances and every $k$.
@@ -899,13 +994,14 @@ Gap $9$ also fails at $n=90=F_{11}+F_2$ (script \texttt{g9.py}), for $b/a\approx
 For $(a,b)=(1,2)$, on the other hand, gaps $7$ and $9$ seem to give nothing. The gap-$7$ question becomes:
 is there $\lambda$ with $x_m(\lambda)=1$ and $x_{m+3}(\lambda)=0$ for some $m\ge4$? For $m\le28$ the
 greatest common divisor of these two polynomials, computed modulo the primes $2^{31}-1$ and $2^{61}-1$, is
-trivial (script \texttt{scan.py}), and this is a proof for those $m$ by the leading-coefficient argument above.
+trivial (script \texttt{scan.py}), and this is a proof for those $m$ by the leading-coefficient argument of
+Section~\ref{sec:computation}.
 So gap $7$ gives no degenerate $(1,2)$-ring for $j\le26$, that is, up to $n=F_{33}+F_{26}=3{,}645{,}971$.
 For gap $9$ we have not written down the exact conditions in a form we can certify here; a similar modular
 computation with two polynomials that vanish on the gap-$9$ solutions finds no common root for $j\le26$
 (up to $n=F_{35}+F_{26}=9{,}348{,}858$), which suggests that gap $9$ gives nothing either.
 
-\subsection*{The ratio \texorpdfstring{$2$}{2}}
+\subsection{The ratio \texorpdfstring{$2$}{2}}\label{sec:ratio2}
 
 Sections~\ref{sec:mechanism} and~\ref{sec:other} suggest the following picture. The relation $\Phi(P_n)(u,v)=I$
 is three equations in two unknowns, so generically it has no solution; solutions occur where the equations
@@ -945,8 +1041,7 @@ $x_k\equiv\pm x_{k-3}=\pm1\not\equiv0$.
 The remaining case, where $\lambda/2$ is not integral at any prime above $2$, is open, and $2$-adic valuations
 alone do not seem to settle it.
 
-All known exceptional lengths for $(a,b)=(1,2)$ have at least three Zeckendorf terms: $4F_k=F_{k+2}+F_k+F_{k-2}$,
-$33=21+8+3+1$, $53=34+13+5+1$ and $106=89+13+3+1$.
+\subsection{Both conductances free}
 
 Finally, with both conductances free, exact resultant computations (with every candidate point verified to
 $120$ digits; script \texttt{e3b.py}) show that the only lengths $4\le n\le54$, $n\ne4F_k$, for which $\Phi(P_n)(u,v)=I$ has any solution
@@ -974,12 +1069,18 @@ $n$ & points $(u,v)$ & real ratios $b/a$ & explanation\\
 \label{tab:free}
 \end{table}
 
-\section{Acknowledgments}
 
-The author used Anthropic's Claude to help find and develop the proofs and to carry out the
-computations.
+\begin{thebibliography}{99}
 
-\begin{thebibliography}{9}
+\bibitem{ACF}
+A. Arroyo, F. Castro, and J. Fillman,
+On the number of closed gaps of discrete periodic one-dimensional operators,
+\emph{J. Math. Phys.} \textbf{65} (2024), 052101. \url{https://doi.org/10.1063/5.0175428}.
+
+\bibitem{Borg}
+G. Borg,
+Eine Umkehrung der Sturm-Liouvilleschen Eigenwertaufgabe. Bestimmung der Differentialgleichung durch die Eigenwerte,
+\emph{Acta Math.} \textbf{78} (1946), 1--96.
 
 \bibitem{CS}
 M. Culler and P. B. Shalen,
@@ -992,10 +1093,20 @@ Spectral properties of Schr\"odinger operators arising in the study of quasicrys
 in J. Kellendonk, D. Lenz, and J. Savinien, eds.,
 \emph{Mathematics of Aperiodic Order}, Progr. Math., Vol.~309, Birkh\"auser, 2015, pp.~307--370.
 
+\bibitem{DF}
+D. Damanik and J. Fillman,
+\emph{One-Dimensional Ergodic Schr\"odinger Operators}, Vol.~I, Grad. Stud. Math., Vol.~221,
+American Mathematical Society, 2022.
+
 \bibitem{DG}
 D. Damanik and A. Gorodetski,
 Spectral and quantum dynamical properties of the weakly coupled Fibonacci Hamiltonian,
 \emph{Comm. Math. Phys.} \textbf{305} (2011), 221--277.
+
+\bibitem{DGY}
+D. Damanik, A. Gorodetski, and W. Yessen,
+The Fibonacci Hamiltonian,
+\emph{Invent. Math.} \textbf{206} (2016), 629--692.
 
 \bibitem{Singular}
 W. Decker, G.-M. Greuel, G. Pfister, and H. Sch\"onemann,
@@ -1008,24 +1119,39 @@ Trace coordinates on Fricke spaces of some simple hyperbolic surfaces,
 in A. Papadopoulos, ed., \emph{Handbook of Teichm\"uller Theory}, Vol.~II,
 IRMA Lect. Math. Theor. Phys., Vol.~13, European Mathematical Society, 2009, pp.~611--684.
 
+\bibitem{Hochstadt75}
+H. Hochstadt,
+On the theory of Hill's matrices and related inverse spectral problems,
+\emph{Linear Algebra Appl.} \textbf{11} (1975), 41--52.
+
+\bibitem{Hochstadt84}
+H. Hochstadt,
+An inverse spectral theorem for a Hill's matrix,
+\emph{Linear Algebra Appl.} \textbf{57} (1984), 21--30.
+
 \bibitem{KKT}
 M. Kohmoto, L. P. Kadanoff, and C. Tang,
 Localization problem in one dimension: mapping and escape,
 \emph{Phys. Rev. Lett.} \textbf{50} (1983), 1870--1872.
 
+\bibitem{MP}
+F. Mignosi and G. Pirillo,
+Repetitions in the Fibonacci infinite word,
+\emph{RAIRO Theor. Inform. Appl.} \textbf{26} (1992), 199--204.
+
 \bibitem{OEIS}
 N. J. A. Sloane et al.,
 The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org}.
-
-\bibitem{Teschl}
-G. Teschl,
-\emph{Jacobi Operators and Completely Integrable Nonlinear Lattices},
-Math. Surveys Monogr., Vol.~72, American Mathematical Society, 2000.
 
 \bibitem{Suto}
 A. S\"ut\H{o},
 Singular continuous spectrum on a Cantor set of zero Lebesgue measure for the Fibonacci Hamiltonian,
 \emph{J. Stat. Phys.} \textbf{56} (1989), 525--531.
+
+\bibitem{Teschl}
+G. Teschl,
+\emph{Jacobi Operators and Completely Integrable Nonlinear Lattices},
+Math. Surveys Monogr., Vol.~72, American Mathematical Society, 2000.
 
 \bibitem{Zeck}
 E. Zeckendorf,
